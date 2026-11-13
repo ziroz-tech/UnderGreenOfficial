@@ -41,13 +41,12 @@ header,statusPaused,text,180,PAUSED,,,,,,,,
 header,demoButton,text,190,PLAY IN BROWSER,,,,,,,,
 hero,kicker,text,10,UNLICENSED SIGNAL / CH.004 — LIVE FEED,,,,,,,,
 hero,tagline,text,20,その種は、誰のもの？,,,,,,,,
-hero,taglineEn,text,30,WHO OWNS THE SEED?,,,,,,,,
 hero,genre,text,40,ディストピア違法農場経営シミュレーション,,,,,,,,
 hero,platform,text,50,PC / STEAM — IN DEVELOPMENT,,,,,,,,
-hero,ctaPlay,text,60,栽培をはじめる,PLAY IN BROWSER,,,,,,,
-hero,ctaStory,text,70,物語を読む,READ THE STORY,,,,,,,
+hero,ctaPlay,text,60,栽培をはじめる,,,,,,,,
+hero,ctaStory,text,70,物語を読む,,,,,,,,
 hero,liveNote,text,80,この区画は、いまあなたのブラウザの中で稼働しています。,LIVE — RUNNING IN YOUR BROWSER,,,,,,,
-hero,exitPlay,text,90,サイトを見る,EXPLORE SITE,,,,,,,
+hero,exitPlay,text,90,サイトを見る,,,,,,,,
 trailer,kicker,text,10,TRAILER // 求人案内動画編,,,,,,,,
 trailer,title,rich,20,違法レタス農園で、,仲間を募集しています。,,,,,,,
 trailer,video,video,30,UNDER GREEN PV「求人案内動画編」,0:30,,,site/media/trailer-kyujin.mp4|site/media/trailer-kyujin.jpg,UNDER GREEN のPV「求人案内動画編」,,video,
@@ -93,14 +92,14 @@ system,feature05,feature,80,サポートロボットの労働をプログラム�
 system,feature06,feature,90,その種は誰のもの？,FEATURE 06,管理局の食糧制限によって支配された世界において、あなたの農場は重要な影響力を発揮します。誰のために農場を動かすのか、何を作り誰に売るのかで、地下世界の様相は大きく変化していきます。,地下都市 — 上層・中層・下層の勢力,site/img/screens/city-map.webp,地下都市の街マップ,,image,FACTIONS
 characters,kicker,text,10,CHARACTERS // PERSONNEL FILES,,,,,,,,
 characters,title,rich,20,様々な利害関係が渦巻く地下世界は、,曲者ぞろい,,,,,,,
-characters,operator,profile,40,オペレーター,未登録栽培者,違法農場経営に手を出す本作の主人公。レタスのイヤリングを片耳にしている。友人から譲り受けたという旧世界の園芸本を大事に持っている。,「秩序と変化。私の心を癒すのはそのふたつだ。レタスはどちらも私にもたらしてくれる」,site/img/people/operator.webp,オペレーターの立ち絵,,image,PLAYER / ILLEGAL GROWER
-characters,mara,profile,50,マーラ,種ブローカー,高齢の闇ブローカー。違法水耕栽培種子と設備を闇で流す。旧世界では過激な環境活動家であった過去を持つ。希少な種子を保存するボトルを常に首から下げている。,「あたしらはこの鉄くずと血とホコリにまみれた死にゆく世界で、きわめて歪な方法で自然と触れ合うしかないのさ」,site/img/people/mara.webp,マーラの立ち絵,,image,ENCRYPTED SEED ROUTE
-characters,support_robot,profile,60,サポートロボット,サポートロボット,旧世界で大量に普及していたAIロボットが野生化したもの。中には違法なOSを積んで危うい労働に従事する個体も。自由意志で行動し、ロボットの権利向上に向けて一致団結している,「人は殺せませんが、農場を守る心強いパートナーですよ。こちら、履歴書とメーカー保証書です」,site/img/people/robot-illust.webp,サポートロボットのイラスト,,image,SUPPORT UNIT
-characters,yun,profile,70,ユン,下層市場の仲買人,自らも日々の発電労役に苦しみつつ、下層住民に食用野菜を調達して流す仲買人。常に煤と機械油にまみれているが、彼の周りでは笑い声が絶えない,「俺らが買えるはずだったレタスがどこへ消えたのか、皆だいたい分かってるよ。」,site/img/people/yun.webp,ユンの立ち絵,,image,LOWER MARKET
-characters,io,profile,80,Dr.イオ,医療・実験区画の調達官,慢性的な物資不足により違法市場からの調達に手を出している。カモミールやローズマリーなどの医療系作物を高く買い付ける。,「この社会では闇に手を染めない人間はいません。まともであればあるほどに」,site/img/people/io.webp,ドクター・イオの立ち絵,,image,MEDICAL CHANNEL
-characters,sera,profile,90,セラ・ヴェイル,上層市場の果実フィクサー,上層の食卓に希少な果実を届けるフィクサー。イチゴやメロンなど高級果実に高い価値をつける一方で、通常の食用野菜には関心を示さない。,「レタスで食卓は飾れない。箱を開けた瞬間、顧客が美しさに息を止めるようなものを持ってきて頂戴」,site/img/people/sera.webp,セラ・ヴェイルの立ち絵,,image,UPPER FIXER
-characters,nagi,profile,100,ナギ,レジスタンス,反体制組織の補給網に関わる人物。詳細は分かっていない。,「管理局が配給する食料は毒だ。人々を弱らせ、明日を見れなくする。」,site/img/people/nagi.webp,ナギの立ち絵,,image,REBEL SUPPLY
-characters,kido,profile,110,キド,闇不動産ブローカー,管理局の台帳に載らない物件を扱う闇ブローカー。礼儀正しいが底が見えない。常に一流のスーツに身を包み、汚れ１つついていない。,「闇の領域は光のあてかたによって揺らぐもの。それが分からないのなら、あなたにはまだ居場所があります」,site/img/people/kido.webp,キドの立ち絵,,image,OFF-LEDGER BROKER
+characters,operator,profile,40,オペレーター,未登録栽培者,違法農場経営に手を出す本作の主人公。レタスのイヤリングを片耳にしている。友人から譲り受けたという旧世界の園芸本を大事に持っている。,「秩序と変化。私の心を癒すのはそのふたつだ。レタスはどちらも私にもたらしてくれる」,site/img/people/operator.webp,オペレーターの立ち絵,,image,
+characters,mara,profile,50,マーラ,種ブローカー,高齢の闇ブローカー。違法水耕栽培種子と設備を闇で流す。旧世界では過激な環境活動家であった過去を持つ。希少な種子を保存するボトルを常に首から下げている。,「あたしらはこの鉄くずと血とホコリにまみれた死にゆく世界で、きわめて歪な方法で自然と触れ合うしかないのさ」,site/img/people/mara.webp,マーラの立ち絵,,image,
+characters,support_robot,profile,60,サポートロボット,サポートロボット,旧世界で大量に普及していたAIロボットが野生化したもの。中には違法なOSを積んで危うい労働に従事する個体も。自由意志で行動し、ロボットの権利向上に向けて一致団結している,「人は殺せませんが、農場を守る心強いパートナーですよ。こちら、履歴書とメーカー保証書です」,site/img/people/robot-illust.webp,サポートロボットのイラスト,,image,
+characters,yun,profile,70,ユン,下層市場の仲買人,自らも日々の発電労役に苦しみつつ、下層住民に食用野菜を調達して流す仲買人。常に煤と機械油にまみれているが、彼の周りでは笑い声が絶えない,「俺らが買えるはずだったレタスがどこへ消えたのか、皆だいたい分かってるよ。」,site/img/people/yun.webp,ユンの立ち絵,,image,
+characters,io,profile,80,Dr.イオ,医療・実験区画の調達官,慢性的な物資不足により違法市場からの調達に手を出している。カモミールやローズマリーなどの医療系作物を高く買い付ける。,「この社会では闇に手を染めない人間はいません。まともであればあるほどに」,site/img/people/io.webp,ドクター・イオの立ち絵,,image,
+characters,sera,profile,90,セラ・ヴェイル,上層市場の果実フィクサー,上層の食卓に希少な果実を届けるフィクサー。イチゴやメロンなど高級果実に高い価値をつける一方で、通常の食用野菜には関心を示さない。,「レタスで食卓は飾れない。箱を開けた瞬間、顧客が美しさに息を止めるようなものを持ってきて頂戴」,site/img/people/sera.webp,セラ・ヴェイルの立ち絵,,image,
+characters,nagi,profile,100,ナギ,レジスタンス,反体制組織の補給網に関わる人物。詳細は分かっていない。,「管理局が配給する食料は毒だ。人々を弱らせ、明日を見れなくする。」,site/img/people/nagi.webp,ナギの立ち絵,,image,
+characters,kido,profile,110,キド,闇不動産ブローカー,管理局の台帳に載らない物件を扱う闇ブローカー。礼儀正しいが底が見えない。常に一流のスーツに身を包み、汚れ１つついていない。,「闇の領域は光のあてかたによって揺らぐもの。それが分からないのなら、あなたにはまだ居場所があります」,site/img/people/kido.webp,キドの立ち絵,,image,
 characters,note,text,120,DRAFT PROFILE // ,,,,,,,,
 play,kicker,text,10,PLAY // DEVELOPMENT,,,,,,,,
 play,statement,text,20,Steamでの発売を目指して開発を進めながら、インディーゲームイベントに出展しています。,,,,,,,,
@@ -108,15 +107,14 @@ play,eventTitle,text,30,イベント出展履歴,,,,,,,,
 play,event,event,40,ゲームパビリオンjp2026,,,,,,,,2026
 play,event,event,50,九州学生ゲーム大祭2026,,,,,,,,
 play,linksTitle,text,60,遊ぶ・応援する,,,,,,,,
-play,link,link,70,旧HTML版 UNDER GREEN,FREE / BROWSER,ブラウザ向けに開発していた旧バージョンを、無料で公開する予定です。,COMING SOON,,,,,HTML
-play,link,link,80,Steam ストアページ,WISHLIST,本編（Godot版）は Steam での発売を目指して開発中です。,COMING SOON,,,,,STEAM
+play,link,link,70,旧HTML版 UNDER GREEN,,ブラウザ向けに開発していた旧バージョンを、無料で公開する予定です。,COMING SOON,,,,,
+play,link,link,80,Steam ストアページ,,本編（Godot版）は Steam での発売を目指して開発中です。,COMING SOON,,,,,
 media,kicker,text,10,MEDIA // PRESS,,,,,,,,
 media,title,text,20,メディア掲載,,,,,,,,
 media,sf202610Issue,text,30,SFマガジン 2026年10月号,,,,,,,,
 media,sf202610Title,text,40,「未来のゲームについてお話しします」,,,,,,,,
 media,sf202610Author,text,50,著者：赤野工作氏,,,,,,,,
 media,sf202610Body,text,60,『UNDER GREEN』が掲載されました。,,,,,,,,
-media,pressTag,text,70,PRESS KIT,,,,,,,,
 media,pressTitle,text,80,報道関係の方へ,,,,,,,,
 media,pressBody,text,90,作品情報・紹介文・画像・映像をまとめています。,,,,,,,,
 press,pageTitle,text,10,UNDER GREEN | Press Kit,,,,,,,,
@@ -149,7 +147,7 @@ press,coverage,coverage,600,SFマガジン 2026年10月号,「未来のゲーム
 contact,kicker,text,10,CONTACT // SIGNAL,,,,,,,,
 contact,headline,text,15,FOLLOW US,ON X,,,,,,,
 contact,lead,text,20,作品へのご感想、取材、制作に関するお問い合わせは、公式Xからお送りください。開発の励みになります。,,,,,,,,
-contact,channel,link,30,X,OFFICIAL CHANNEL,,,,,https://x.com/UnderGreenJP,,
+contact,channel,link,30,X,,,,,,https://x.com/UnderGreenJP,,
 contact,visitorLine,text,40,あなたは {n} 人目の訪問者です。,,,,,,,,
 contact,visitorCounter,counter,50,訪問者カウンター,,,,,,https://ug-visitors.ziroz-tech.workers.dev/hit,,visitors
 credits,kicker,text,10,CREDITS // STAFF,,,,,,,,

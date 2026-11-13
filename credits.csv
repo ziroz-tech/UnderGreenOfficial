@@ -1,6 +1,6 @@
 section,sectionLabel,name,role,note,url,order
 production,企画・制作・シナリオ・３Dモデリング,違法レタス栽培促進委員会,,（ZZgames）,https://x.com/UnderGreenJP,10
-character_illustration,キャラクター/ロゴ　イラスト,まるこ,,,,20
+character_illustration,キャラクター/ロゴ/アイコン　イラスト,まるこ,,,,20
 musician,音楽,Pipisan aloni,,,https://youtube.com/@pipisanaloni65?si=_7GC2Nj_i0VjrqZM,25
 music,楽曲,主題歌「Signal Green」,,作詞:ZZGames|作曲:Pipisan aloni,,30
 music,楽曲,ED曲「サポートロボットの歌」,,作詞:サポートロボットたち|作曲:???,,40
@@ -10,4 +10,4 @@ special_thanks,Special thanks,さくらい,,,,50
 special_thanks,Special thanks,（株）DynoGames,,,,51
 special_thanks,Special thanks,ゆうみ,,,,60
 special_thanks,Special thanks,電脳娯楽堂,,,,61
-program,プログラム、植物・アイコン画,Codex,,,,70
+program,コーディング・３Dモデル,Claude、Codex,,,,70

@@ -43,12 +43,13 @@ GitHub Pages でそのまま公開できる構成です。PHP・データベー�
 - 画像を複数並べるときは `src` を `|` で区切る（例：`a.mp4|b.webp|c.webp`）。動画と画像は混ぜてよい
 - 動画（.mp4）は、同じ場所に同じ名前の `.jpg` があれば読み込み中の表紙に使われる（例：`site/media/grow.mp4` と `site/media/grow.jpg`）
 - `note` 列は機能紹介では画像ごとのキャプション（`|` 区切り）
+- 日本語と同じことを英語で言い直す小さな札は付けない（2026-11-13 オーナー「同じことを英語で言っているようなサブラベルはサイトから削除」）。ボタン・人物の肩書き・出展履歴・リンク・プレスキットの見出しの英語の札は、このとき外した
 
 主なキー:
 
 | section,key | 内容 |
 | --- | --- |
-| `hero.*` | トップのキャッチ（`tagline`・`taglineEn`）、ジャンル、ボタンの文言 |
+| `hero.*` | トップのキャッチ（`tagline`）、ジャンル、ボタンの文言 |
 | `trailer.video` | PV。`src` に「動画|表紙画像」。行を消すと TRAILER セクションごと非表示 |
 | `system.feature01`〜 | 機能紹介。`meta` はカメラ表示（例：CULTIVATION） |
 | `world.paragraph` / `world.fact` / `world.background` | 世界観の本文、数字の囲み、背景動画 |
@@ -66,7 +67,7 @@ GitHub Pages でそのまま公開できる構成です。PHP・データベー�
 `site-content.csv` の次の行の `href` 列（右から3番目）に URL を入れるだけで、PLAY 欄にリンクが出ます。
 
 ```
-play,link,link,70,旧HTML版 UNDER GREEN,FREE / BROWSER,ブラウザ向けに開発していた旧バージョンを、無料で公開する予定です。,COMING SOON,,,https://（公開先のURL）,,HTML
+play,link,link,70,旧HTML版 UNDER GREEN,,ブラウザ向けに開発していた旧バージョンを、無料で公開する予定です。,COMING SOON,,,https://（公開先のURL）,,
 ```
 
 Steam のストアページができたら、`play,link,…,80,Steam ストアページ,…` の行に同じように URL を入れてください。

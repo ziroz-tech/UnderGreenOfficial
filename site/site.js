@@ -155,7 +155,6 @@
         const menuLink = $(".menu__foot [data-x-link]");
         if (menuLink) menuLink.textContent = `${channel.text || "X"} / @${handle} ↗`;
       }
-      $("#contact-label").textContent = [channel.text, channel.subtext].filter(Boolean).join(" / ");
     }
     const creditsImage = row("credits.image");
     if (creditsImage?.src) $("#credits-image").src = resolveSource(creditsImage.src);
@@ -413,7 +412,7 @@
     const info = $("#dossier-info");
     const quote = el("blockquote", "dossier__quote", profile.note || "");
     info.replaceChildren(
-      el("p", "dossier__signal mono", `${pad(position + 1)} // ${profile.meta || "PERSONNEL FILE"}`),
+      el("p", "dossier__signal mono", pad(position + 1)),
       el("h3", `dossier__name${Array.from(profile.text || "").length > 5 ? " is-long" : ""}`, profile.text),
       el("p", "dossier__role", profile.subtext || ""),
       el("p", "dossier__summary", profile.body || ""),
@@ -462,7 +461,7 @@
     $("#play-event-list").replaceChildren(...events.map((entry) => {
       year = entry.meta || year;
       const item = el("li");
-      item.append(el("span", "", year), el("b", "", entry.text), el("i", "", "EXHIBITED"));
+      item.append(el("span", "", year), el("b", "", entry.text));
       return item;
     }));
   }
@@ -480,7 +479,6 @@
         card.dataset.cursor = "OPEN";
       }
       card.append(
-        el("span", "playlink__tag mono", [entry.meta, entry.subtext].filter(Boolean).join(" · ")),
         el("b", "", entry.text),
         el("span", "playlink__cta mono", entry.href ? "OPEN ↗" : (entry.note || "COMING SOON")),
         el("p", "", entry.body || "")
