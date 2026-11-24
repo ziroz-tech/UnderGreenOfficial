@@ -156,8 +156,6 @@
         if (menuLink) menuLink.textContent = `${channel.text || "X"} / @${handle} ↗`;
       }
     }
-    const creditsImage = row("credits.image");
-    if (creditsImage?.src) $("#credits-image").src = resolveSource(creditsImage.src);
   }
 
   // a menu target is a section id on this page, or a separate page such as "press/"
@@ -193,26 +191,6 @@
     });
   }
 
-  function renderPrologue() {
-    const lines = rowsOf("intro.line").map((entry) => entry.text).filter(Boolean);
-    if (!lines.length) return;
-    $("#prologue-lines").replaceChildren(...lines.map((line) => el("p", "", line)));
-  }
-
-  function renderSystemLead() {
-    const lead = row("system.lead");
-    if (!lead?.text) return;
-    const rawLines = lead.text.split(/\r?\n/).filter((line) => line.trim());
-    const container = $("#system-lead");
-    container.replaceChildren(...rawLines.map((line, index) => {
-      const paragraph = el("p", /^\s/.test(line) ? "sys__lead-last" : "", line.trim());
-      paragraph.dataset.rv = "";
-      paragraph.style.setProperty("--d", `${Math.min(index, 8) * 0.06}s`);
-      return paragraph;
-    }));
-  }
-
-  /* media items: images, videos, or a "|"-separated album of both */
   function buildMediaItems(container, entry) {
     const sources = splitList(entry.src).map(resolveSource);
     const alts = splitList(entry.alt);
@@ -295,12 +273,37 @@
     activateFeature(0, { silent: true });
   }
 
+  function renderHighlights() {
+    const items = typed("overview", "highlight");
+    $("#highlights").replaceChildren(...items.map((entry, index) => {
+      const item = el("li", "hl__item");
+      item.dataset.rv = "";
+      item.style.setProperty("--d", `${index * 0.08}s`);
+      const media = el("div", "hl__media");
+      const video = el("video");
+      const source = resolveSource(entry.src);
+      Object.assign(video, { muted: true, loop: true, playsInline: true, preload: "none" });
+      video.dataset.src = source;
+      video.dataset.poster = posterFor(source);
+      video.setAttribute("aria-hidden", "true");
+      media.append(video);
+      const more = el("a", "hl__more mono", text("overview.more", "詳しく見る →"));
+      more.href = entry.href || "#system";
+      more.dataset.feature = entry.meta || "";
+      more.dataset.cursor = "VIEW";
+      item.append(media, el("h3", "hl__title", entry.text), el("p", "hl__body", entry.body || ""), more);
+      return item;
+    }));
+  }
+
   function renderWorld() {
-    const prologueLines = new Set(rowsOf("intro.line").map((entry) => entry.text.trim()));
-    const paragraphs = typed("world", "paragraph")
+    const lead = (row("world.lead")?.text || "").split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+    if (lead.length) $("#world-lead").replaceChildren(...lead.map((line) => el("p", "", line)));
+    const prologueLines = rowsOf("intro.line").map((entry) => entry.text.trim()).filter(Boolean);
+    const paragraphs = [...new Set(prologueLines.concat(typed("world", "paragraph")
       .flatMap((entry) => entry.text.split(/\r?\n/))
       .map((line) => line.trim())
-      .filter((line) => line && !prologueLines.has(line));
+      .filter(Boolean)))];
     if (paragraphs.length) {
       $("#world-paragraphs").replaceChildren(...paragraphs.map((line, index) => {
         const paragraph = el("p", "", line);
@@ -558,8 +561,7 @@
     }
     renderGeneric();
     renderNavigation();
-    renderPrologue();
-    renderSystemLead();
+    renderHighlights();
     renderFeatures();
     renderWorld();
     renderCharacters();
@@ -961,7 +963,7 @@
     Cursor.suspend(false);
     syncAudio();
     if (location.hash === "#play") history.replaceState(null, "", location.pathname + location.search);
-    if (scroll) setTimeout(() => scrollToTarget($("#prologue")), 350);
+    if (scroll) setTimeout(() => scrollToTarget($("#game")), 350);
   }
 
   /* ---------------------------------------------------------------
@@ -1044,66 +1046,6 @@
     layout.viewport = window.innerHeight;
   }
 
-  const Prologue = { characters: [], total: 0, revealed: -1, decoding: [], lastGlyph: 0 };
-  const DECODE_GLYPHS = "アイウエオカキクケコサシスセソタチツテトナニヌネノ01#%█▓▒░";
-
-  function buildPrologue() {
-    const container = $("#prologue-lines");
-    Prologue.characters = [];
-    $$("p", container).forEach((paragraph) => {
-      const content = paragraph.textContent;
-      paragraph.setAttribute("aria-label", content);
-      paragraph.replaceChildren(...phrases(content).map((phrase) => {
-        const group = el("span", "pw");
-        group.setAttribute("aria-hidden", "true");
-        Array.from(phrase).forEach((character) => {
-          const span = el("span", "pc", character);
-          Prologue.characters.push({ span, character });
-          group.appendChild(span);
-        });
-        return group;
-      }));
-    });
-    Prologue.total = Prologue.characters.length;
-    Prologue.revealed = -1;
-    if (reduced()) Prologue.characters.forEach((entry) => entry.span.classList.add("on"));
-  }
-
-  function updatePrologue() {
-    const section = $("#prologue");
-    if (!Prologue.total || reduced()) return;
-    const rect = section.getBoundingClientRect();
-    const range = section.offsetHeight - layout.viewport;
-    const progress = clamp(-rect.top / range, 0, 1);
-    const target = Math.round(clamp((progress - 0.03) / 0.84, 0, 1) * Prologue.total);
-    if (target === Prologue.revealed) return;
-    const from = Math.max(0, Math.min(target, Prologue.revealed) - 4);
-    const to = Math.min(Prologue.total, Math.max(target, Prologue.revealed) + 5);
-    Prologue.revealed = target;
-    Prologue.decoding = [];
-    for (let index = from; index < to; index += 1) {
-      const entry = Prologue.characters[index];
-      const on = index < target;
-      const cursor = index === target && target < Prologue.total;
-      const decoding = index > target && index <= target + 3 && target > 0 && target < Prologue.total;
-      entry.span.classList.toggle("on", on);
-      entry.span.classList.toggle("cur", cursor);
-      entry.span.classList.toggle("dc", decoding);
-      if (decoding) Prologue.decoding.push(entry);
-      else entry.span.textContent = entry.character;
-    }
-    section.classList.toggle("is-complete", target >= Prologue.total);
-  }
-
-  function animatePrologueGlyphs(now) {
-    if (!Prologue.decoding.length || now - Prologue.lastGlyph < 70) return;
-    Prologue.lastGlyph = now;
-    Prologue.decoding.forEach((entry) => {
-      if (/\s/.test(entry.character)) return;
-      entry.span.textContent = DECODE_GLYPHS[(Math.random() * DECODE_GLYPHS.length) | 0];
-    });
-  }
-
   function updateParallax() {
     const story = $("#world .story__bg video");
     if (story) {
@@ -1111,14 +1053,6 @@
       if (rect.bottom > 0 && rect.top < layout.viewport) {
         const shift = (rect.top + rect.height / 2 - layout.viewport / 2) * -0.12;
         story.style.transform = `translate3d(0, ${shift}px, 0)`;
-      }
-    }
-    const art = $("#credits-image");
-    if (art) {
-      const rect = art.parentElement.getBoundingClientRect();
-      if (rect.bottom > 0 && rect.top < layout.viewport) {
-        const shift = (rect.top + rect.height / 2 - layout.viewport / 2) * -0.14 - rect.height * 0.08;
-        art.style.transform = `translate3d(0, ${shift}px, 0)`;
       }
     }
   }
@@ -1363,7 +1297,7 @@
   function observeAmbientVideos() {
     if (!("IntersectionObserver" in window)) return;
     // STORY の背景と「鉄の森」の映像：見えている間だけ読み込んで流す
-    $$("#world-bg, #world-forest-video").forEach((video) => {
+    $$("#world-bg, #world-forest-video, .hl video").forEach((video) => {
       new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting && video.dataset.poster) {
@@ -1520,6 +1454,7 @@
   /* ---------------------------------------------------------------
      Trailer
      --------------------------------------------------------------- */
+  const openTrailer = {};
   function initTrailer(prefix = "trailer") {
     const slot = $(`#${prefix}-slot`);
     const player = $(`#${prefix}-player`);
@@ -1580,6 +1515,7 @@
       const attempt = video.play();
       if (attempt?.catch) attempt.catch(() => {});
     };
+    openTrailer[prefix] = start;
     $(`#${prefix}-play`).addEventListener("click", (event) => {
       event.stopPropagation();
       start();
@@ -1624,22 +1560,6 @@
     }
   }
 
-
-  /* ---------------------------------------------------------------
-     Marquee
-     --------------------------------------------------------------- */
-  const Marquee = { x: 0, direction: -1, width: 0 };
-  function updateMarquee(delta, velocity) {
-    const track = $("#marquee-track");
-    if (!track || reduced()) return;
-    if (!Marquee.width) Marquee.width = track.scrollWidth / 2;
-    if (Math.abs(velocity) > 0.1) Marquee.direction = velocity > 0 ? -1 : 1;
-    const speed = 60 + Math.min(900, Math.abs(velocity) * 22);
-    Marquee.x += Marquee.direction * speed * delta;
-    if (Marquee.x <= -Marquee.width) Marquee.x += Marquee.width;
-    if (Marquee.x > 0) Marquee.x -= Marquee.width;
-    track.style.transform = `translate3d(${Marquee.x}px, 0, 0)`;
-  }
 
   /* ---------------------------------------------------------------
      Cursor
@@ -1763,10 +1683,8 @@
   /* ---------------------------------------------------------------
      Main loop
      --------------------------------------------------------------- */
-  let lastFrame = performance.now();
   let lastScrollY = -1;
   let lastScrollAt = 0;
-  let scrollVelocity = 0;
 
   // resolves at a quiet moment (the page has stopped scrolling and the browser is idle),
   // for one-off heavy work that would otherwise show as a hitch
@@ -1785,23 +1703,15 @@
   }
 
   function frame(now) {
-    const delta = Math.min(0.05, (now - lastFrame) / 1000);
-    lastFrame = now;
     lenis?.raf(now);
     tickLoader(now);
     const y = window.scrollY;
     if (y !== lastScrollY) {
-      scrollVelocity = lenis ? lenis.velocity : (y - lastScrollY);
       lastScrollY = y;
       lastScrollAt = now;
       updateChrome(y);
-      updatePrologue();
       updateParallax();
-    } else {
-      scrollVelocity *= 0.9;
     }
-    updateMarquee(delta, scrollVelocity);
-    animatePrologueGlyphs(now);
     updateFeatureBars();
     Cursor.update();
     requestAnimationFrame(frame);
@@ -1812,6 +1722,7 @@
      --------------------------------------------------------------- */
   function bindEvents() {
     $$("[data-play-open]").forEach((button) => button.addEventListener("click", enterPlay));
+    $$("[data-pv-open]").forEach((button) => button.addEventListener("click", () => openTrailer.pv?.()));
     // clicking the live farm starts play mode (mouse only, so a tap while scrolling on phones doesn't)
     $("#stage").addEventListener("click", () => { if (!state.playing && state.ready && mqFine.matches) enterPlay(); });
     $("#play-exit").addEventListener("click", () => exitPlay());
@@ -1830,6 +1741,7 @@
       const target = hash === "#top" ? 0 : document.getElementById(hash.slice(1));
       if (target === null || target === undefined) return;
       event.preventDefault();
+      if (link.dataset.feature) activateFeature(Number(link.dataset.feature) - 1);
       closeMenu();
       if (state.playing) exitPlay({ scroll: false });
       scrollToTarget(target, { duration: 1.4 });
@@ -1852,7 +1764,6 @@
     window.addEventListener("resize", () => {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
-        Marquee.width = 0;
         measure();
         lastScrollY = -1;
       }, 120);
@@ -1893,7 +1804,6 @@
     track(Promise.race([contentReady.then(() => createDemo()), new Promise((resolve) => setTimeout(resolve, returning ? 1500 : 4200))]));
 
     await contentReady;
-    buildPrologue();
     observeReveals();
     observeFeatures();
     observeAmbientVideos();

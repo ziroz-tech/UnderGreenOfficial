@@ -578,7 +578,7 @@ a:hover .roll > span + span, button:hover .roll > span + span { transform: trans
   letter-spacing: -.01em;
   font-feature-settings: "palt" 1;
 }
-.sec-head__title em, .trailer__title em { display: block; color: var(--signal); }
+.sec-head__title em { display: block; color: var(--signal); }
 .sec-head__title--long { font-size: clamp(30px, 4.4vw, 70px); }
 .sec-head--row { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; }
 .sec-head--row > div { flex: 1 1 560px; }
@@ -602,21 +602,7 @@ a:hover .roll > span + span, button:hover .roll > span + span { transform: trans
 /* =========================================================
    Trailer
    ========================================================= */
-.trailer {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 720px);
-  grid-template-areas: "head player" "note player";
-  align-items: center;
-  column-gap: clamp(32px, 5vw, 88px);
-  row-gap: 16px;
-  padding: clamp(90px, 11vw, 160px) var(--gutter);
-  border-top: 1px solid var(--line);
-}
-.trailer__head { grid-area: head; display: grid; gap: 18px; align-self: end; }
-.trailer__title { font: 900 clamp(26px, 2.9vw, 44px)/1.35 var(--f-mincho); letter-spacing: -.01em; font-feature-settings: "palt" 1; }
-.trailer__title em { display: block; }
-.trailer__slot { grid-area: player; width: 100%; aspect-ratio: 16 / 9; }
+.trailer__slot { width: 100%; aspect-ratio: 16 / 9; }
 .trailer__player {
   width: 100%;
   height: 100%;
@@ -689,74 +675,33 @@ a:hover .roll > span + span, button:hover .roll > span + span { transform: trans
 }
 .trailer__close:hover { background: var(--signal); color: #021; }
 .trailer__player.is-theater .trailer__close { opacity: 1; pointer-events: auto; transition-delay: .5s; }
-.trailer__note { grid-area: note; align-self: start; color: var(--text-3); font-size: 12px; }
-
-/* =========================================================
-   Prologue
-   ========================================================= */
-.prologue { position: relative; height: 210vh; }
-.prologue__sticky {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100svh;
-  display: grid;
-  align-content: center;
-  gap: 30px;
-  padding: var(--hdr-h) var(--gutter) 40px;
-  overflow: hidden; overflow: clip;
-}
-.prologue__sticky::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: radial-gradient(60% 50% at 70% 60%, rgb(var(--signal-rgb) / .07), transparent 70%);
-}
-.prologue__lines { max-width: 1180px; display: grid; gap: .3em; }
-.prologue__lines p {
-  font: 600 clamp(19px, 2.45vw, 38px)/1.7 var(--f-mincho);
-  letter-spacing: .04em;
-  font-feature-settings: "palt" 1;
-}
-.prologue__lines p:last-child { margin-top: .5em; font-size: clamp(24px, 3.6vw, 58px); font-weight: 900; line-height: 1.45; }
-.prologue__lines .pc { color: rgba(228, 238, 231, .1); transition: color .4s; }
-.prologue__lines .pc.on { color: var(--text); }
-.prologue__lines p:last-child .pc.on { color: var(--signal); text-shadow: 0 0 28px rgb(var(--signal-rgb) / .35); }
-.prologue__lines .pc.dc { color: var(--signal); }
-.prologue__lines .pc.cur { background: var(--signal); color: #021; }
-.no-js .prologue { height: auto; }
-.no-js .prologue__sticky { position: static; height: auto; padding: 120px var(--gutter); }
-
-/* marquee */
-.marquee { overflow: hidden; overflow: clip; border-block: 1px solid var(--line); padding: clamp(14px, 2vw, 26px) 0; }
-.marquee__track { display: flex; width: max-content; will-change: transform; }
-.marquee__track > span {
-  padding-right: .45em;
-  white-space: nowrap;
-  font: 900 clamp(54px, 10vw, 170px)/1 var(--f-display);
-  letter-spacing: .01em;
-  color: transparent;
-  -webkit-text-stroke: 1px rgb(var(--signal-rgb) / .55);
-}
-.marquee__track > span.marquee__ja { font-family: var(--f-mincho); font-size: clamp(40px, 7.4vw, 124px); color: var(--signal); -webkit-text-stroke: 0; align-self: center; }
+.trailer__note { color: var(--text-3); font-size: 12px; }
 
 /* =========================================================
    Game system / features
    ========================================================= */
 .sys { padding: clamp(120px, 15vw, 220px) 0 clamp(60px, 8vw, 120px); }
+/* GAME：ひと目でわかる紹介。PV と、見どころ4つ（短い映像・1行・「詳しく見る」で SYSTEM のその項目へ） */
+.overview { padding: clamp(120px, 15vw, 220px) 0 clamp(40px, 6vw, 80px); }
+.hl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 1.8vw, 28px); padding: 0 var(--gutter); margin-top: clamp(48px, 6vw, 88px); }
+.hl__item { display: grid; align-content: start; gap: 12px; min-width: 0; }
+.hl__media { aspect-ratio: 16 / 10; overflow: hidden; overflow: clip; border: 1px solid var(--line); background: var(--bg-3); }
+.hl__media video { width: 100%; height: 100%; object-fit: cover; }
+.hl__title { margin-top: 4px; font: 900 clamp(17px, 1.45vw, 22px)/1.5 var(--f-mincho); font-feature-settings: "palt" 1; word-break: auto-phrase; }
+.hl__body { color: var(--text-2); font-size: 13.5px; line-height: 1.85; }
+.hl__more { justify-self: start; padding-bottom: 4px; border-bottom: 1px solid rgb(var(--signal-rgb) / .4); color: var(--signal); font-size: 11px; transition: border-color .3s; }
+.hl__more:hover { border-color: var(--signal); }
+
+/* 開いて読む欄（STORY の本文・クレジット） */
+.more { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.more__toggle { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; color: var(--signal); font-weight: 700; letter-spacing: .08em; cursor: pointer; list-style: none; }
+.more__toggle::-webkit-details-marker { display: none; }
+.more__toggle::after { content: "+"; font: 400 22px/1 var(--f-mono); transition: transform .4s var(--ease); }
+.more[open] > .more__toggle::after { transform: rotate(45deg); }
+.more > :not(summary) { padding-bottom: 28px; }
+
 /* ゲームプレイ PV：見出しのすぐ下に大きく。再生すると求人編と同じく画面のまん中へ */
 .sys__pv { display: grid; gap: 12px; max-width: 1180px; padding: 0 var(--gutter); margin-top: clamp(32px, 4vw, 64px); }
-.sys__pv > * { grid-area: auto; }
-.sys__lead {
-  display: grid;
-  gap: .9em;
-  max-width: 54em;
-  padding: 0 var(--gutter);
-  margin-top: clamp(32px, 4vw, 64px);
-}
-.sys__lead p { color: var(--text-2); font-size: 15.5px; line-height: 2.05; }
-.sys__lead .sys__lead-last { color: var(--signal); font-weight: 700; }
 
 .feats {
   display: grid;
@@ -886,6 +831,9 @@ a:hover .roll > span + span, button:hover .roll > span + span { transform: trans
 }
 .story__title em { display: block; padding-top: 1.2em; color: var(--signal); text-shadow: 0 0 40px rgb(var(--signal-rgb) / .3); }
 .story__body { display: grid; gap: 36px; padding-top: 12px; }
+.story__lead { display: grid; gap: .15em; }
+.story__lead p { font: 900 clamp(20px, 2.5vw, 38px)/1.6 var(--f-mincho); letter-spacing: .04em; font-feature-settings: "palt" 1; word-break: auto-phrase; }
+.story__lead p:last-child { color: var(--signal); }
 .story__text { display: grid; gap: 1.1em; max-width: 40em; }
 .story__text p { color: var(--text-2); font-size: 15.5px; line-height: 2.15; }
 .story__text p:first-child { color: var(--text); font: 600 clamp(18px, 1.7vw, 24px)/1.9 var(--f-mincho); }
@@ -998,19 +946,15 @@ a:hover .roll > span + span, button:hover .roll > span + span { transform: trans
 .dossier__tab[aria-selected="true"] { color: var(--signal); padding-left: 12px; box-shadow: inset 3px 0 0 var(--signal); }
 
 /* =========================================================
-   Dispatch (play / media)
+   Info (play / events / media / anime PV / credits)
    ========================================================= */
-.dispatch {
-  display: grid;
-  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-  gap: clamp(48px, 6vw, 110px);
-  padding: clamp(110px, 13vw, 200px) var(--gutter);
-  border-top: 1px solid var(--line);
-}
-.dispatch__play, .dispatch__media { display: grid; gap: 28px; align-content: start; }
-.dispatch__statement { font: 900 clamp(28px, 3.4vw, 54px)/1.45 var(--f-mincho); font-feature-settings: "palt" 1; }
-.dispatch__cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(24px, 4vw, 56px); margin-top: 16px; }
-.dispatch__h { color: var(--text-3); padding-bottom: 12px; border-bottom: 1px solid var(--line-2); }
+.info { padding: clamp(110px, 13vw, 200px) 0; border-top: 1px solid var(--line); }
+.info__statement { margin-top: .6em; max-width: 24em; font: 900 clamp(26px, 3vw, 46px)/1.45 var(--f-mincho); font-feature-settings: "palt" 1; }
+.info__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(48px, 5vw, 80px) clamp(32px, 5vw, 88px); padding: 0 var(--gutter); margin-top: clamp(40px, 5vw, 72px); }
+.info__block { display: grid; gap: 22px; align-content: start; min-width: 0; }
+.info__h { color: var(--text-3); padding-bottom: 12px; border-bottom: 1px solid var(--line-2); }
+.info__credits { margin: clamp(56px, 6vw, 96px) var(--gutter) 0; }
+.info__credits .credit-list { max-width: 980px; margin: 0 auto; }
 .log li { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line); transition: padding .5s var(--ease), background .3s; }
 .log li:hover { padding-left: 10px; background: rgb(var(--signal-rgb) / .04); }
 .log span { font: 500 11px/1 var(--f-mono); color: var(--signal); letter-spacing: .12em; }
@@ -1047,14 +991,6 @@ a.playlink .playlink__cta { border: 1px solid var(--signal); background: var(--s
 /* =========================================================
    Credits
    ========================================================= */
-.credits { position: relative; padding: 0 var(--gutter) clamp(100px, 12vw, 180px); }
-.credits__art { position: relative; margin: 0 calc(var(--gutter) * -1); height: clamp(320px, 62vh, 680px); overflow: hidden; overflow: clip; }
-.credits__art img { width: 100%; height: 118%; object-fit: cover; object-position: 50% 60%; will-change: transform; }
-.credits__art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, var(--bg) 0%, rgba(4, 7, 6, 0) 30%, rgba(4, 7, 6, 0) 55%, var(--bg) 100%); }
-.credits__inner { position: relative; max-width: 980px; margin: -80px auto 0; display: grid; gap: 40px; }
-.credits__title { display: grid; justify-items: center; gap: 14px; }
-.credits__title img { width: min(420px, 70vw); height: auto; }
-.credits__title .mono { color: var(--text-3); }
 .credit-list { display: grid; gap: 0; }
 .credit-list > div { display: grid; grid-template-columns: 1fr 1.2fr; gap: 28px; padding: 18px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
 .credit-list dt { text-align: right; font: 500 11px/1.8 var(--f-mono); letter-spacing: .14em; color: var(--text-3); }
@@ -1190,7 +1126,7 @@ a.playlink .playlink__cta { border: 1px solid var(--signal); background: var(--s
   .play-ui__guide { max-width: calc(100vw - 40px); right: 20px; bottom: auto; top: 78px; font-size: 12px; }
   .play-ui__guide li { grid-template-columns: 66px 1fr; }
 
-  .trailer { grid-template-columns: 1fr; grid-template-areas: "head" "player" "note"; row-gap: 24px; }
+  .hl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .feats { grid-template-columns: 1fr; }
   .feats__side { display: contents; }
   .feats__tabs { order: -1; display: flex; overflow-x: auto; border: 0; gap: 8px; margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter) 4px; scrollbar-width: none; }
@@ -1214,8 +1150,7 @@ a.playlink .playlink__cta { border: 1px solid var(--signal); background: var(--s
   .dossier__stage { min-height: 0; aspect-ratio: 4 / 5; }
   .dossier__info { padding: 0; }
 
-  .dispatch { grid-template-columns: 1fr; }
-  .dispatch__cols { grid-template-columns: 1fr; }
+  .info__grid { grid-template-columns: 1fr; }
   .credit-list > div { grid-template-columns: 1fr; gap: 8px; }
   .credit-list dt { text-align: left; }
   .contact__handle { text-align: left; }
@@ -1229,7 +1164,7 @@ a.playlink .playlink__cta { border: 1px solid var(--signal); background: var(--s
   .btn__icon { width: 36px; height: 36px; }
   .hero__ctas .btn { flex: 1 1 100%; justify-content: space-between; }
   .hero__ctas .btn--ghost { display: none; }
-  .prologue { height: 190vh; }
+  .hl { grid-template-columns: 1fr; }
   .log li { grid-template-columns: 52px 1fr; }
   .play-ui__title { font-size: 14px; padding: 8px 12px; }
   .play-ui__exit { height: 40px; }
@@ -1240,7 +1175,4 @@ a.playlink .playlink__cta { border: 1px solid var(--signal); background: var(--s
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; transition-delay: 0s !important; }
   .grain { display: none; }
   .js [data-split] .split-c, .js [data-rv] { opacity: 1; transform: none; filter: none; }
-  .prologue { height: auto; }
-  .prologue__sticky { position: static; height: auto; padding: 120px var(--gutter); }
-  .prologue__lines .pc { color: var(--text); }
 }

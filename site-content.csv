@@ -13,12 +13,11 @@ intro,skipInitial,text,120,SKIP,,,,,,,,
 intro,skipReady,text,130,ENTER NOW,,,,,,,,
 header,siteLabel,text,10,OFFICIAL WEBSITE,,,,,,,,
 header,logo,image,20,,,,,site/img/logo.webp,UNDER GREEN,,,
-header,nav,nav,30,STORY,物語,,,,,,,world
-header,nav,nav,40,GAME,システム,,,,,,,system
-header,nav,nav,50,CHARACTERS,人物,,,,,,,characters
-header,nav,nav,70,PLAY,開発情報,,,,,,,play
-header,nav,nav,75,MEDIA,掲載情報,,,,,,,media
-header,nav,nav,78,CREDITS,制作,,,,,,,credits
+header,nav,nav,30,GAME,ゲーム紹介,,,,,,,game
+header,nav,nav,40,STORY,物語,,,,,,,world
+header,nav,nav,50,SYSTEM,システム,,,,,,,system
+header,nav,nav,60,CHARACTERS,人物,,,,,,,characters
+header,nav,nav,70,INFO,開発情報,,,,,,,info
 header,nav,nav,80,CONTACT,通信,,,,,,,contact
 header,nav,nav,90,PRESS,プレス,,,,,,,press/
 header,liveLabel,text,90,LIVE CULTIVATION,,,,,,,,
@@ -36,10 +35,10 @@ header,demoButton,text,190,PLAY IN BROWSER,,,,,,,,
 hero,tagline,text,20,その種は、誰のもの？,,,,,,,,
 hero,genre,text,40,ディストピア違法農場経営シミュレーション,,,,,,,,
 hero,ctaPlay,text,60,栽培をはじめる,,,,,,,,
-hero,ctaStory,text,70,物語を読む,,,,,,,,
+hero,ctaPv,text,70,PVを見る,,,,,,,,
 hero,exitPlay,text,90,サイトを見る,,,,,,,,
-trailer,title,rich,20,違法レタス農園で、,仲間を募集しています。,,,,,,,
 trailer,video,video,30,UNDER GREEN PV「求人案内動画編」,0:30,,,site/media/trailer-kyujin.mp4|site/media/trailer-kyujin.jpg,UNDER GREEN のPV「求人案内動画編」,,video,
+trailer,heading,text,25,アニメPV「求人案内動画編」,,,,,,,,
 trailer,note,text,40,※ この映像はゲーム「UNDER GREEN」のPVであり、実際のゲーム映像とは異なります。,,,,,,,,
 pv,video,video,10,UNDER GREEN ゲームプレイPV,2:26,,,site/media/pv-gameplay.mp4|site/media/pv-gameplay.jpg,UNDER GREEN のゲームプレイPV,,video,
 pv,note,text,20,※ 開発中の画面です。製品版では変更の可能性があります。,,,,,,,,
@@ -55,6 +54,10 @@ game,localTitle,text,90,LOCAL SERVER REQUIRED,,,,,,,,
 game,localBody,text,100,ゲーム本体のCSVと3Dモジュールを読み込むため、play-local.batを起動して http://127.0.0.1:8766/official/ を開いてください。,,,,,,,,
 world,kicker,text,10,STORY,,,,,,,,
 world,title,rich,20,星は死に,緑は消えた,,,,,,,
+world,lead,lead,25,"核汚染により人類は地下に逃れ
+鉄とほこりにまみれたディストピアで
+食糧を生産することすら禁じられた",,,STORY の最初に大きく出す3行（PV 本番の字幕）。本文は「もっと読む」の中,,,,,
+world,more,text,45,物語をもっと読む,,,,,,,,
 world,paragraph,paragraph,30,"人類はいま、核戦争によって壊滅した地球において、緩やかな滅亡へと向かっている。
 土も空気も汚染され、地下シェルターへと逃げ延びた人々は、食料生産企業によって厳しく統制されている。
 人類史をとおして長らく続いた武器による支配は、食料生産を独占するカロリー企業による支配に置き換わった。
@@ -65,15 +68,14 @@ world,paragraph,paragraph,30,"人類はいま、核戦争によって壊滅し�
 本作の主人公も、そんな大勢の「違法栽培者」の一人である。",,,,,,,,
 world,background,video,35,,,,,site/media/iron-forest.mp4,下層の街「鉄の森」,,video,
 world,forest,place,40,下層：鉄の森,,地上を追われた人々が廃材と電飾で描いた自然。ここはシェルターの底の底。,,site/media/iron-forest-name.mp4,下層の街「鉄の森」に着く場面,,video,
-system,kicker,text,10,GAME,,,,,,,,
-system,title,rich,20,ディストピア違法農場経営,シミュレーション,,,,,,,
-system,lead,text,30,"プレイヤーは、栽培ポッドを並べて作物を育て、収穫を地下の街へ届けてカロリーブロック（通貨）に替え、設備や部屋を広げていきます。
-履歴書から雇ったサポートロボットたちに農場の仕事を任せ、個人面談でその業務をくみあげることもできます。
-また、サポートロボットたちの労働環境を整えてあげることも重要な要素です。
-日々のニュースや人々の噂で市場が動き、計画を立てて生産することでより大きな利益を得ることができます。
-また、地下世界には複数の勢力があり、食糧を供給することで主人公との友好度や勢力間の関係が変化し、それがこの地下世界の行く末を左右します。
- なにを作り誰に売るかはあなた次第。
- あなただけの地下農場を作り上げてください。",,,,,,,,
+overview,kicker,text,10,GAME,,,,,,,,
+overview,title,rich,20,ディストピア違法農場経営,シミュレーション,,,,,,,
+overview,highlight,highlight,40,タイムラプスで育っていく様々な植物,,種をまき、水と養液を注げば、作物はみるみる育っていく。,,site/media/grow-room.mp4,,#system,video,1
+overview,highlight,highlight,50,収穫は街へ届けて、カロリーを稼ぐ,,下層の街「鉄の森」へ届けて、カロリーブロック（通貨）に替える。,,site/media/deliver-city.mp4,,#system,video,2
+overview,highlight,highlight,60,頼れる？サポートロボット,,届いた履歴書から採用して、農場の業務はロボットたちにおまかせ。,,site/media/robot-react.mp4,,#system,video,3
+overview,highlight,highlight,70,あなただけの違法農場を,,資金をためて拠点を拡張し、様々なテーマ家具で好みのスタイルに。,,site/media/rooms-theme.mp4,,#system,video,7
+system,kicker,text,10,SYSTEM,,,,,,,,
+system,title,rich,20,あなたの違法農場で、,できること,,,,,,,
 system,feature01,feature,40,種をまき、育てる,,闇商店で種を買い、栽培ポッドに植えて水と養液を注ぎます。植えた作物は時間とともにみるみる育ち、大きく育ったら収穫。レタスやトマト、イチゴ、ハーブなど、タイムラプスで育っていく様々な植物を育てられます。,種をまく — ポッドに種を植える|水と養液 — 切らさないように注ぐ|成長 — 芽から育ちきるまで|広い部屋 — いっせいに育つ作物,site/media/grow-seed.mp4|site/media/grow-water.mp4|site/media/grow-timelapse.mp4|site/media/grow-room.mp4,ポッドに種をまく様子|ポッドに水を注ぐ様子|レタスが芽から育ちきるまで|広い部屋でいっせいに育つ作物,,album,
 system,feature02,feature,50,収穫は街へ届けて、カロリーを稼ぐ,,収穫した作物は、下層の街「鉄の森」をはじめ地下都市の注文に応えて届け、カロリーブロック（通貨）を稼ぎます。あなたが届けた食料は人々の糧となり、彼らとの関係を変えていきます。,地下都市 — 届け先へ向かう|注文書 — 納品してカロリーに替える|下層市場のユン — 「あんたのやってることは犯罪だが。人を救う。」,site/media/deliver-city.mp4|site/media/deliver-order.mp4|site/media/deliver-yun.mp4,地下都市のMAPで届け先へ向かう様子|注文書に納品する画面|ユンとの会話の画面,,album,
 system,feature03,feature,60,届いた履歴書から、ロボットを採用,,メールボックスに届いた履歴書を読んで、サポートロボットを採用し、農場に配置します。植え付け・収穫・掃除・運搬――農場の業務はロボットたちにおまかせ。,履歴書 — メールボックスに届く応募|配置 — 部屋に置くと働きだす|農作業 — 植え付け・収穫・掃除,site/media/robot-resume.mp4|site/media/robot-place.mp4|site/media/robot-work.mp4,メールボックスの履歴書|採用したロボットを部屋に置く様子|農作業をするロボットたち,,album,
@@ -92,7 +94,7 @@ characters,io,profile,80,Dr.イオ,医療・実験区画の調達官,慢性的�
 characters,sera,profile,90,セラ・ヴェイル,上層市場の果実フィクサー,上層の食卓に希少な果実を届けるフィクサー。イチゴやメロンなど高級果実に高い価値をつける一方で、通常の食用野菜には関心を示さない。,「レタスで食卓は飾れない。箱を開けた瞬間、顧客が美しさに息を止めるようなものを持ってきて頂戴」,site/img/people/sera.webp,セラ・ヴェイルの立ち絵,,image,
 characters,nagi,profile,100,ナギ,レジスタンス,反体制組織の補給網に関わる人物。詳細は分かっていない。,「管理局が配給する食料は毒だ。人々を弱らせ、明日を見れなくする。」,site/img/people/nagi.webp,ナギの立ち絵,,image,
 characters,kido,profile,110,キド,闇不動産ブローカー,管理局の台帳に載らない物件を扱う闇ブローカー。礼儀正しいが底が見えない。常に一流のスーツに身を包み、汚れ１つついていない。,「闇の領域は光のあてかたによって揺らぐもの。それが分からないのなら、あなたにはまだ居場所があります」,site/img/people/kido.webp,キドの立ち絵,,image,
-play,kicker,text,10,PLAY,,,,,,,,
+play,kicker,text,10,INFO,,,,,,,,
 play,statement,text,20,Steamでの発売を目指して開発を進めながら、インディーゲームイベントに出展しています。,,,,,,,,
 play,eventTitle,text,30,イベント出展履歴,,,,,,,,
 play,event,event,40,ゲームパビリオンjp2026,,,,,,,,2026
@@ -101,7 +103,6 @@ play,event,event,55,CEDEC+KYUSHU 2026,,,,,,,,
 play,linksTitle,text,60,遊ぶ・応援する,,,,,,,,
 play,link,link,70,旧HTML版 UNDER GREEN,,ブラウザ向けに開発していた旧バージョンを、無料で公開する予定です。,COMING SOON,,,,,
 play,link,link,80,Steam ストアページ,,本編（Godot版）は Steam での発売を目指して開発中です。,COMING SOON,,,,,
-media,kicker,text,10,MEDIA,,,,,,,,
 media,title,text,20,メディア掲載,,,,,,,,
 media,sf202610Issue,text,30,SFマガジン 2026年10月号,,,,,,,,
 media,sf202610Title,text,40,「未来のゲームについてお話しします」,,,,,,,,
@@ -144,5 +145,4 @@ contact,lead,text,20,作品へのご感想、取材、制作に関するお問�
 contact,channel,link,30,X,,,,,,https://x.com/UnderGreenJP,,
 contact,visitorLine,text,40,あなたは {n} 人目の訪問者です。,,,,,,,,
 contact,visitorCounter,counter,50,訪問者カウンター,,,,,,https://ug-visitors.ziroz-tech.workers.dev/hit,,visitors
-credits,kicker,text,10,CREDITS,,,,,,,,
-credits,image,image,20,,,,,site/img/ending-robot.webp,畑の中に座るサポートロボットの水彩画,,,
+credits,more,text,5,クレジットを見る,,,,,,,,

@@ -37,7 +37,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=JetBrains+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;700&family=Zen+Old+Mincho:wght@600;900&display=swap">
   <link rel="preload" as="image" href="site/img/logo.webp">
-  <link rel="stylesheet" href="site/site.css?v=20261124a">
+  <link rel="stylesheet" href="site/site.css?v=20261124b">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -83,14 +83,13 @@
       <img id="portal-logo" src="site/img/logo.webp" alt="UNDER GREEN" width="1609" height="354">
     </a>
     <nav class="hdr__nav" id="hdr-nav" aria-label="メインメニュー">
-      <a href="#world" data-nav="world"><sup>01</sup><span class="roll"><span>STORY</span><span>物語</span></span></a>
-      <a href="#system" data-nav="system"><sup>02</sup><span class="roll"><span>GAME</span><span>システム</span></span></a>
-      <a href="#characters" data-nav="characters"><sup>03</sup><span class="roll"><span>CHARACTERS</span><span>人物</span></span></a>
-      <a href="#play" data-nav="play"><sup>04</sup><span class="roll"><span>PLAY</span><span>開発情報</span></span></a>
-      <a href="#media" data-nav="media"><sup>05</sup><span class="roll"><span>MEDIA</span><span>掲載情報</span></span></a>
-      <a href="#credits" data-nav="credits"><sup>06</sup><span class="roll"><span>CREDITS</span><span>制作</span></span></a>
-      <a href="#contact" data-nav="contact"><sup>07</sup><span class="roll"><span>CONTACT</span><span>通信</span></span></a>
-      <a href="press/" data-nav="press/"><sup>08</sup><span class="roll"><span>PRESS</span><span>プレス</span></span></a>
+      <a href="#game" data-nav="game"><sup>01</sup><span class="roll"><span>GAME</span><span>ゲーム紹介</span></span></a>
+      <a href="#world" data-nav="world"><sup>02</sup><span class="roll"><span>STORY</span><span>物語</span></span></a>
+      <a href="#system" data-nav="system"><sup>03</sup><span class="roll"><span>SYSTEM</span><span>システム</span></span></a>
+      <a href="#characters" data-nav="characters"><sup>04</sup><span class="roll"><span>CHARACTERS</span><span>人物</span></span></a>
+      <a href="#info" data-nav="info"><sup>05</sup><span class="roll"><span>INFO</span><span>開発情報</span></span></a>
+      <a href="#contact" data-nav="contact"><sup>06</sup><span class="roll"><span>CONTACT</span><span>通信</span></span></a>
+      <a href="press/" data-nav="press/"><sup>07</sup><span class="roll"><span>PRESS</span><span>プレス</span></span></a>
     </nav>
     <div class="hdr__tools">
       <button class="sound" id="sound-toggle" type="button" aria-pressed="false" aria-label="サイトの音を再生">
@@ -147,10 +146,10 @@
             <span class="btn__text"><b data-content="hero.ctaPlay">栽培をはじめる</b></span>
             <span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></span>
           </button>
-          <a class="btn btn--ghost" href="#prologue" data-cursor="READ">
+          <button class="btn btn--ghost" type="button" data-pv-open data-cursor="PLAY">
             <span class="btn__fill" aria-hidden="true"></span>
-            <span class="btn__text"><b data-content="hero.ctaStory">物語を読む</b></span>
-          </a>
+            <span class="btn__text"><b data-content="hero.ctaPv">PVを見る</b></span>
+          </button>
         </div>
       </div>
 
@@ -172,53 +171,11 @@
       </div>
     </section>
 
-    <!-- ===== Prologue ===== -->
-    <section class="prologue" id="prologue" aria-labelledby="prologue-title">
-      <div class="prologue__sticky">
-        <h2 class="visually-hidden" id="prologue-title">プロローグ</h2>
-        <div class="prologue__lines" id="prologue-lines">
-          <p>人類はいま、核戦争によって壊滅した地球において、緩やかな滅亡へと向かっている。</p>
-          <p>土も空気も汚染され、地下シェルターへと逃げ延びた人々は、食料生産企業によって厳しく統制されている。</p>
-          <p>人類史をとおして長らく続いた武器による支配は、食料生産独占による支配に置き換わった。</p>
-          <p>ホコリと鉄サビにまみれたシェルター。</p>
-          <p>失われた知識を手に、禁じられた食糧生産を始めた主人公。</p>
-          <p>その行為は人類の未来になにをもたらすのだろうか？</p>
-        </div>
-      </div>
-    </section>
-
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track" id="marquee-track">
-        <span>WHO OWNS THE SEED?</span><span class="marquee__ja">その種は、誰のもの？</span>
-        <span>WHO OWNS THE SEED?</span><span class="marquee__ja">その種は、誰のもの？</span>
-      </div>
-    </div>
-
-    <!-- ===== Story ===== -->
-    <section class="story" id="world" aria-labelledby="world-title">
-      <div class="story__bg" aria-hidden="true">
-        <video id="world-bg" muted loop playsinline preload="none" data-poster="site/media/iron-forest.jpg" data-src="site/media/iron-forest.mp4"></video>
-      </div>
-      <div class="story__inner">
-        <h2 class="story__title" id="world-title" data-content-rich="world.title" data-split>星は死に<em>緑は消えた</em></h2>
-        <div class="story__body">
-          <p class="sec-head__meta mono" data-scramble><b>01</b><span data-content="world.kicker">STORY</span></p>
-          <div class="story__text" id="world-paragraphs">
-            <p>人類はいま、核戦争によって壊滅した地球において、緩やかな滅亡へと向かっている。</p>
-          </div>
-          <figure class="story__forest" id="world-forest" hidden>
-            <video id="world-forest-video" muted loop playsinline preload="none"></video>
-            <figcaption><b id="world-forest-name"></b><span id="world-forest-body"></span></figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Game system ===== -->
-    <section class="sys" id="system" aria-labelledby="system-title">
+    <!-- ===== GAME：ひと目でわかる紹介（PV と見どころ）。くわしく見たい人は STORY の「もっと読む」と SYSTEM へ ===== -->
+    <section class="overview" id="game" aria-labelledby="game-title">
       <header class="sec-head">
-        <p class="sec-head__meta mono" data-scramble><b>02</b><span data-content="system.kicker">GAME</span></p>
-        <h2 class="sec-head__title" id="system-title" data-content-rich="system.title" data-split>ディストピア違法農場経営<em>シミュレーション</em></h2>
+        <p class="sec-head__meta mono" data-scramble><b>01</b><span data-content="overview.kicker">GAME</span></p>
+        <h2 class="sec-head__title" id="game-title" data-content-rich="overview.title" data-split>ディストピア違法農場経営<em>シミュレーション</em></h2>
       </header>
       <!-- ゲーム画面の PV（2026-11-24 オーナー「載せる・GAMEの先頭に」） -->
       <div class="sys__pv" id="pv">
@@ -241,9 +198,37 @@
         </div>
         <p class="trailer__note" data-content="pv.note">※ 開発中の画面です。製品版では変更の可能性があります。</p>
       </div>
-      <div class="sys__lead" id="system-lead">
-        <p>プレイヤーは、栽培設備を配置して作物を育て、出荷することで資金を稼ぎ、設備や拠点を拡張していきます。</p>
+      <ul class="hl" id="highlights" aria-label="見どころ"></ul>
+    </section>
+
+    <!-- ===== Story：短い3行と「鉄の森」。本文は「もっと読む」で開く ===== -->
+    <section class="story" id="world" aria-labelledby="world-title">
+      <div class="story__bg" aria-hidden="true">
+        <video id="world-bg" muted loop playsinline preload="none" data-poster="site/media/iron-forest.jpg" data-src="site/media/iron-forest.mp4"></video>
       </div>
+      <div class="story__inner">
+        <h2 class="story__title" id="world-title" data-content-rich="world.title" data-split>星は死に<em>緑は消えた</em></h2>
+        <div class="story__body">
+          <p class="sec-head__meta mono" data-scramble><b>02</b><span data-content="world.kicker">STORY</span></p>
+          <div class="story__lead" id="world-lead"></div>
+          <figure class="story__forest" id="world-forest" hidden>
+            <video id="world-forest-video" muted loop playsinline preload="none"></video>
+            <figcaption><b id="world-forest-name"></b><span id="world-forest-body"></span></figcaption>
+          </figure>
+          <details class="more">
+            <summary class="more__toggle" data-cursor="OPEN"><span data-content="world.more">物語をもっと読む</span></summary>
+            <div class="story__text" id="world-paragraphs"></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== System：機能紹介のくわしい版 ===== -->
+    <section class="sys" id="system" aria-labelledby="system-title">
+      <header class="sec-head">
+        <p class="sec-head__meta mono" data-scramble><b>03</b><span data-content="system.kicker">SYSTEM</span></p>
+        <h2 class="sec-head__title sec-head__title--long" id="system-title" data-content-rich="system.title" data-split>あなたの違法農場で、<em>できること</em></h2>
+      </header>
       <div class="feats" id="feats">
         <div class="feats__stage">
           <div class="screen" id="feat-screen">
@@ -263,7 +248,7 @@
     <!-- ===== Characters ===== -->
     <section class="chars" id="characters" aria-labelledby="characters-title">
       <header class="sec-head">
-        <p class="sec-head__meta mono" data-scramble><b>03</b><span data-content="characters.kicker">CHARACTERS</span></p>
+        <p class="sec-head__meta mono" data-scramble><b>04</b><span data-content="characters.kicker">CHARACTERS</span></p>
         <h2 class="sec-head__title sec-head__title--long" id="characters-title" data-content-rich="characters.title" data-split>様々な利害関係が渦巻く地下世界は、<em>曲者ぞろい</em></h2>
       </header>
       <div class="dossier" id="character-list">
@@ -276,84 +261,73 @@
       </div>
     </section>
 
-    <!-- ===== Play / Media ===== -->
-    <section class="dispatch" aria-label="開発情報と掲載情報">
-      <article class="dispatch__play" id="play" aria-labelledby="play-title">
-        <p class="sec-head__meta mono" data-scramble><b>04</b><span data-content="play.kicker">PLAY</span></p>
-        <h2 class="dispatch__statement" id="play-title" data-content="play.statement" data-split>Steamでの発売を目指して開発を進めながら、インディーゲームイベントに出展しています。</h2>
-        <div class="dispatch__cols">
-          <section aria-labelledby="event-history-title">
-            <h3 class="dispatch__h mono" id="event-history-title" data-content="play.eventTitle">イベント出展履歴</h3>
-            <ul class="log" id="play-event-list">
-              <li><span>2026</span><b>ゲームパビリオンjp2026</b></li>
-              <li><span>2026</span><b>九州学生ゲーム大祭2026</b></li>
-              <li><span>2026</span><b>CEDEC+KYUSHU 2026</b></li>
-            </ul>
-          </section>
-          <section aria-labelledby="links-title">
-            <h3 class="dispatch__h mono" id="links-title" data-content="play.linksTitle">遊ぶ・応援する</h3>
-            <ul class="playlinks" id="play-links"></ul>
-          </section>
-        </div>
-      </article>
-      <article class="dispatch__media" id="media" aria-labelledby="media-title">
-        <p class="sec-head__meta mono" data-scramble><b>05</b><span data-content="media.kicker">MEDIA</span></p>
-        <h2 class="visually-hidden" id="media-title" data-content="media.title">メディア掲載</h2>
-        <div class="clipping" data-cursor="PRESS">
-          <span class="clipping__tape" aria-hidden="true"></span>
-          <p class="clipping__pub" data-content="media.sf202610Issue">SFマガジン 2026年10月号</p>
-          <h3 class="clipping__title" data-content="media.sf202610Title">「未来のゲームについてお話しします」</h3>
-          <p class="clipping__author" data-content="media.sf202610Author">著者：赤野工作氏</p>
-          <p class="clipping__body" data-content="media.sf202610Body">『UNDER GREEN』が掲載されました。</p>
-          <span class="clipping__stamp mono" aria-hidden="true">PRESS</span>
-        </div>
-        <a class="playlink presslink" href="press/" data-cursor="OPEN">
-          <b data-content="media.pressTitle">報道関係の方へ</b>
-          <p data-content="media.pressBody">作品情報・紹介文・画像・映像をまとめています。</p>
-          <span class="playlink__cta mono">OPEN <i aria-hidden="true">→</i></span>
-        </a>
-      </article>
-    </section>
-
-    <!-- ===== Trailer ===== -->
-    <section class="trailer" id="trailer" aria-labelledby="trailer-title">
-      <header class="trailer__head">
-        <h2 class="trailer__title" id="trailer-title" data-content-rich="trailer.title" data-split>違法レタス農園で、<em>仲間を募集しています。</em></h2>
+    <!-- ===== Info：開発の様子・出展・掲載・アニメの PV・クレジット（クレジットは開いて見る） ===== -->
+    <section class="info" id="info" aria-labelledby="info-title">
+      <header class="sec-head">
+        <p class="sec-head__meta mono" data-scramble><b>05</b><span data-content="play.kicker">INFO</span></p>
+        <h2 class="info__statement" id="info-title" data-content="play.statement" data-split>Steamでの発売を目指して開発を進めながら、インディーゲームイベントに出展しています。</h2>
       </header>
-      <div class="trailer__slot" id="trailer-slot">
-        <div class="trailer__player" id="trailer-player" data-cursor="PLAY">
-          <video id="trailer-video" playsinline preload="none" poster="site/media/trailer-kyujin.jpg" aria-label="UNDER GREEN のPV「求人案内動画編」">
-            <source src="site/media/trailer-kyujin.mp4" type="video/mp4">
-          </video>
-          <button class="trailer__play" id="trailer-play" type="button" aria-label="PVを再生">
-            <span class="trailer__play-ring" aria-hidden="true"></span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
-          </button>
-          <div class="trailer__meta mono" aria-hidden="true">
-            <span id="trailer-name" data-content="trailer.video">UNDER GREEN PV「求人案内動画編」</span>
-            <span id="trailer-time" data-content-sub="trailer.video">0:30</span>
+      <div class="info__grid">
+        <section class="info__block" aria-labelledby="links-title">
+          <h3 class="info__h mono" id="links-title" data-content="play.linksTitle">遊ぶ・応援する</h3>
+          <ul class="playlinks" id="play-links"></ul>
+        </section>
+        <section class="info__block" aria-labelledby="event-history-title">
+          <h3 class="info__h mono" id="event-history-title" data-content="play.eventTitle">イベント出展履歴</h3>
+          <ul class="log" id="play-event-list">
+            <li><span>2026</span><b>ゲームパビリオンjp2026</b></li>
+            <li><span>2026</span><b>九州学生ゲーム大祭2026</b></li>
+            <li><span>2026</span><b>CEDEC+KYUSHU 2026</b></li>
+          </ul>
+        </section>
+        <section class="info__block" id="media" aria-labelledby="media-title">
+          <h3 class="info__h mono" id="media-title" data-content="media.title">メディア掲載</h3>
+          <div class="clipping" data-cursor="PRESS">
+            <span class="clipping__tape" aria-hidden="true"></span>
+            <p class="clipping__pub" data-content="media.sf202610Issue">SFマガジン 2026年10月号</p>
+            <h4 class="clipping__title" data-content="media.sf202610Title">「未来のゲームについてお話しします」</h4>
+            <p class="clipping__author" data-content="media.sf202610Author">著者：赤野工作氏</p>
+            <p class="clipping__body" data-content="media.sf202610Body">『UNDER GREEN』が掲載されました。</p>
+            <span class="clipping__stamp mono" aria-hidden="true">PRESS</span>
           </div>
-          <span class="frame-corners" aria-hidden="true"></span>
-          <button class="trailer__close" id="trailer-close" type="button" aria-label="PVを閉じる"><span aria-hidden="true">✕</span></button>
-        </div>
+          <a class="playlink presslink" href="press/" data-cursor="OPEN">
+            <b data-content="media.pressTitle">報道関係の方へ</b>
+            <p data-content="media.pressBody">作品情報・紹介文・画像・映像をまとめています。</p>
+            <span class="playlink__cta mono">OPEN <i aria-hidden="true">→</i></span>
+          </a>
+        </section>
+        <section class="info__block info__trailer" id="trailer" aria-labelledby="trailer-title">
+          <h3 class="info__h mono" id="trailer-title" data-content="trailer.heading">アニメPV「求人案内動画編」</h3>
+          <div class="trailer__slot" id="trailer-slot">
+            <div class="trailer__player" id="trailer-player" data-cursor="PLAY">
+              <video id="trailer-video" playsinline preload="none" poster="site/media/trailer-kyujin.jpg" aria-label="UNDER GREEN のPV「求人案内動画編」">
+                <source src="site/media/trailer-kyujin.mp4" type="video/mp4">
+              </video>
+              <button class="trailer__play" id="trailer-play" type="button" aria-label="PVを再生">
+                <span class="trailer__play-ring" aria-hidden="true"></span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
+              </button>
+              <div class="trailer__meta mono" aria-hidden="true">
+                <span id="trailer-name" data-content="trailer.video">UNDER GREEN PV「求人案内動画編」</span>
+                <span id="trailer-time" data-content-sub="trailer.video">0:30</span>
+              </div>
+              <span class="frame-corners" aria-hidden="true"></span>
+              <button class="trailer__close" id="trailer-close" type="button" aria-label="PVを閉じる"><span aria-hidden="true">✕</span></button>
+            </div>
+          </div>
+          <p class="trailer__note" data-content="trailer.note">※ この映像はゲーム「UNDER GREEN」のPVであり、実際のゲーム映像とは異なります。</p>
+        </section>
       </div>
-      <p class="trailer__note" data-content="trailer.note">※ この映像はゲーム「UNDER GREEN」のPVであり、実際のゲーム映像とは異なります。</p>
-    </section>
-
-    <!-- ===== Credits ===== -->
-    <section class="credits" id="credits" aria-labelledby="credits-title">
-      <figure class="credits__art" aria-hidden="true"><img id="credits-image" src="site/img/ending-robot.webp" alt="" loading="lazy" width="1672" height="941"></figure>
-      <div class="credits__inner">
-        <p class="sec-head__meta mono" data-scramble><b>06</b><span data-content="credits.kicker">CREDITS</span></p>
-        <h2 class="credits__title" id="credits-title"><img src="site/img/logo.webp" alt="UNDER GREEN" width="1609" height="354" loading="lazy"><span class="mono">Who Owns the Seed?</span></h2>
+      <details class="more info__credits" id="credits">
+        <summary class="more__toggle" data-cursor="OPEN"><span data-content="credits.more">クレジットを見る</span></summary>
         <dl class="credit-list" id="credit-list" data-credit-source="credits.csv"><div><dt>LOADING</dt><dd>クレジットを読み込んでいます…</dd></div></dl>
-      </div>
+      </details>
     </section>
 
     <!-- ===== Contact ===== -->
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="contact__main">
-        <p class="sec-head__meta mono" data-scramble><b>07</b><span data-content="contact.kicker">CONTACT</span></p>
+        <p class="sec-head__meta mono" data-scramble><b>06</b><span data-content="contact.kicker">CONTACT</span></p>
         <h2 class="visually-hidden" id="contact-title">お問い合わせ</h2>
         <a class="contact__big" id="contact-channel" href="https://x.com/UnderGreenJP" target="_blank" rel="noopener noreferrer" data-cursor="OPEN" data-x-link>
           <span class="contact__line"><span data-content="contact.headline">FOLLOW US</span></span>
@@ -381,6 +355,6 @@
   </footer>
 
   <script src="site/vendor/lenis.min.js?v=1.3.26" defer></script>
-  <script src="site/site.js?v=20261124a" defer></script>
+  <script src="site/site.js?v=20261124b" defer></script>
 </body>
 </html>
