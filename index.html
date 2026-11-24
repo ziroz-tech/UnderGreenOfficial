@@ -37,7 +37,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=JetBrains+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;700&family=Zen+Old+Mincho:wght@600;900&display=swap">
   <link rel="preload" as="image" href="site/img/logo.webp">
-  <link rel="stylesheet" href="site/site.css?v=20261018b">
+  <link rel="stylesheet" href="site/site.css?v=20261124a">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -62,13 +62,8 @@
 
   <!-- ===== Loader ===== -->
   <div class="loader" id="loader" aria-hidden="true">
-    <div class="loader__row mono">
-      <span data-content="intro.status">UNLICENSED SIGNAL / CH. 004</span>
-      <span data-content="intro.code">ARCHIVE 08-14 // RESTORED TEXT</span>
-    </div>
     <div class="loader__core">
       <img class="loader__seed" id="loader-seed" src="site/img/lettuce-glow.webp" alt="" width="640" height="620">
-      <p class="loader__status mono" id="loader-status" data-content="intro.loadingRestore">RESTORING ARCHIVE...</p>
     </div>
     <div class="loader__foot">
       <p class="loader__count"><span id="loader-num">000</span><small>%</small></p>
@@ -118,13 +113,12 @@
   <aside class="depth" id="depth" aria-hidden="true">
     <span class="depth__value"><b id="depth-value">0000</b>m</span>
     <span class="depth__track"><i id="depth-fill"></i></span>
-    <span class="depth__label" id="depth-label">SURFACE</span>
   </aside>
 
   <main id="main" data-content-source="site-content.csv">
 
     <!-- ===== HERO: live cultivation ===== -->
-    <section class="hero" id="top" data-depth="SURFACE / LIVE FARM" aria-label="UNDER GREEN ブラウザ栽培デモ">
+    <section class="hero" id="top" aria-label="UNDER GREEN ブラウザ栽培デモ">
       <div class="stage" id="stage" data-cursor="PLAY">
         <div class="stage__frame-wrap" id="stage-frame-wrap"></div>
         <div class="stage__loading" id="game-loading"><i></i><span class="mono" data-content="game.loading">LOADING CURRENT GAME BUILD...</span></div>
@@ -142,12 +136,11 @@
       </div>
 
       <div class="hero__ui" id="hero-ui">
-        <p class="hero__kicker mono"><span data-content="hero.kicker">UNLICENSED SIGNAL / CH.004 — LIVE FEED</span></p>
         <h1 class="hero__logo"><img src="site/img/logo.webp" alt="UNDER GREEN" width="1609" height="354"></h1>
         <p class="hero__tag">
           <span class="hero__tag-ja" data-content="hero.tagline">その種は、誰のもの？</span>
         </p>
-        <p class="hero__genre"><span data-content="hero.genre">ディストピア違法農場経営シミュレーション</span><span class="mono" data-content="hero.platform">PC / STEAM — IN DEVELOPMENT</span></p>
+        <p class="hero__genre"><span data-content="hero.genre">ディストピア違法農場経営シミュレーション</span></p>
         <div class="hero__ctas">
           <button class="btn btn--primary" type="button" data-play-open data-cursor="PLAY">
             <span class="btn__fill" aria-hidden="true"></span>
@@ -159,10 +152,7 @@
             <span class="btn__text"><b data-content="hero.ctaStory">物語を読む</b></span>
           </a>
         </div>
-        <p class="hero__live mono"><i aria-hidden="true"></i><span data-content-sub="hero.liveNote">LIVE — RUNNING IN YOUR BROWSER</span></p>
       </div>
-
-      <a class="hero__scroll mono" href="#prologue" aria-label="下へスクロール"><span>SCROLL TO DESCEND</span><i aria-hidden="true"></i></a>
 
       <!-- play mode chrome -->
       <div class="play-ui" id="play-ui" aria-hidden="true">
@@ -183,10 +173,9 @@
     </section>
 
     <!-- ===== Prologue ===== -->
-    <section class="prologue" id="prologue" data-depth="B1 / PROLOGUE" aria-labelledby="prologue-title">
+    <section class="prologue" id="prologue" aria-labelledby="prologue-title">
       <div class="prologue__sticky">
         <h2 class="visually-hidden" id="prologue-title">プロローグ</h2>
-        <p class="prologue__code mono"><span data-content="intro.code">ARCHIVE 08-14 // RESTORED TEXT</span><span id="prologue-pct">RESTORED 000%</span></p>
         <div class="prologue__lines" id="prologue-lines">
           <p>人類はいま、核戦争によって壊滅した地球において、緩やかな滅亡へと向かっている。</p>
           <p>土も空気も汚染され、地下シェルターへと逃げ延びた人々は、食料生産企業によって厳しく統制されている。</p>
@@ -195,7 +184,6 @@
           <p>失われた知識を手に、禁じられた食糧生産を始めた主人公。</p>
           <p>その行為は人類の未来になにをもたらすのだろうか？</p>
         </div>
-        <p class="prologue__hint mono" aria-hidden="true">SCROLL TO RESTORE</p>
       </div>
     </section>
 
@@ -207,28 +195,52 @@
     </div>
 
     <!-- ===== Story ===== -->
-    <section class="story" id="world" data-depth="B2 / STORY" aria-labelledby="world-title">
+    <section class="story" id="world" aria-labelledby="world-title">
       <div class="story__bg" aria-hidden="true">
-        <video id="world-bg" muted loop playsinline preload="none" data-poster="site/media/city.jpg" data-src="site/media/city.mp4"></video>
+        <video id="world-bg" muted loop playsinline preload="none" data-poster="site/media/iron-forest.jpg" data-src="site/media/iron-forest.mp4"></video>
       </div>
       <div class="story__inner">
         <h2 class="story__title" id="world-title" data-content-rich="world.title" data-split>星は死に<em>緑は消えた</em></h2>
         <div class="story__body">
-          <p class="sec-head__meta mono" data-scramble><b>01</b><span data-content="world.kicker">WORLD // ARCHIVE 01</span></p>
+          <p class="sec-head__meta mono" data-scramble><b>01</b><span data-content="world.kicker">STORY</span></p>
           <div class="story__text" id="world-paragraphs">
             <p>人類はいま、核戦争によって壊滅した地球において、緩やかな滅亡へと向かっている。</p>
           </div>
-          <ul class="story__facts" id="world-facts"></ul>
+          <figure class="story__forest" id="world-forest" hidden>
+            <video id="world-forest-video" muted loop playsinline preload="none"></video>
+            <figcaption><b id="world-forest-name"></b><span id="world-forest-body"></span></figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
     <!-- ===== Game system ===== -->
-    <section class="sys" id="system" data-depth="B3 / GAME" aria-labelledby="system-title">
+    <section class="sys" id="system" aria-labelledby="system-title">
       <header class="sec-head">
-        <p class="sec-head__meta mono" data-scramble><b>02</b><span data-content="system.kicker">GAME SYSTEM // LIVE BUILD</span></p>
+        <p class="sec-head__meta mono" data-scramble><b>02</b><span data-content="system.kicker">GAME</span></p>
         <h2 class="sec-head__title" id="system-title" data-content-rich="system.title" data-split>ディストピア違法農場経営<em>シミュレーション</em></h2>
       </header>
+      <!-- ゲーム画面の PV（2026-11-24 オーナー「載せる・GAMEの先頭に」） -->
+      <div class="sys__pv" id="pv">
+        <div class="trailer__slot" id="pv-slot">
+          <div class="trailer__player" id="pv-player" data-cursor="PLAY">
+            <video id="pv-video" playsinline preload="none" poster="site/media/pv-gameplay.jpg" aria-label="UNDER GREEN のゲームプレイPV">
+              <source src="site/media/pv-gameplay.mp4" type="video/mp4">
+            </video>
+            <button class="trailer__play" id="pv-play" type="button" aria-label="PVを再生">
+              <span class="trailer__play-ring" aria-hidden="true"></span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
+            </button>
+            <div class="trailer__meta mono" aria-hidden="true">
+              <span data-content="pv.video">UNDER GREEN ゲームプレイPV</span>
+              <span data-content-sub="pv.video">2:26</span>
+            </div>
+            <span class="frame-corners" aria-hidden="true"></span>
+            <button class="trailer__close" id="pv-close" type="button" aria-label="PVを閉じる"><span aria-hidden="true">✕</span></button>
+          </div>
+        </div>
+        <p class="trailer__note" data-content="pv.note">※ 開発中の画面です。製品版では変更の可能性があります。</p>
+      </div>
       <div class="sys__lead" id="system-lead">
         <p>プレイヤーは、栽培設備を配置して作物を育て、出荷することで資金を稼ぎ、設備や拠点を拡張していきます。</p>
       </div>
@@ -236,10 +248,6 @@
         <div class="feats__stage">
           <div class="screen" id="feat-screen">
             <div class="screen__layers" id="feat-layers" aria-hidden="true"></div>
-            <div class="screen__hud mono" aria-hidden="true">
-              <span class="screen__rec"><i></i><span id="feat-cam">CAM // CULTIVATION</span></span>
-              <span id="feat-count">FEATURE 01 / 06</span>
-            </div>
             <p class="screen__caption" id="feat-caption" aria-live="polite"></p>
             <span class="frame-corners" aria-hidden="true"></span>
           </div>
@@ -253,17 +261,15 @@
     </section>
 
     <!-- ===== Characters ===== -->
-    <section class="chars" id="characters" data-depth="B4 / CHARACTERS" aria-labelledby="characters-title">
+    <section class="chars" id="characters" aria-labelledby="characters-title">
       <header class="sec-head">
-        <p class="sec-head__meta mono" data-scramble><b>03</b><span data-content="characters.kicker">CHARACTERS // PERSONNEL FILES</span></p>
+        <p class="sec-head__meta mono" data-scramble><b>03</b><span data-content="characters.kicker">CHARACTERS</span></p>
         <h2 class="sec-head__title sec-head__title--long" id="characters-title" data-content-rich="characters.title" data-split>様々な利害関係が渦巻く地下世界は、<em>曲者ぞろい</em></h2>
       </header>
       <div class="dossier" id="character-list">
         <div class="dossier__stage" id="dossier-stage">
           <span class="dossier__bigname" id="dossier-bigname" aria-hidden="true"></span>
           <div class="dossier__portraits" id="dossier-portraits"></div>
-          <span class="dossier__file mono" id="dossier-file" aria-hidden="true"></span>
-          <span class="dossier__draft mono" data-content="characters.note" aria-hidden="true">DRAFT PROFILE</span>
         </div>
         <div class="dossier__info" id="dossier-info" role="tabpanel" aria-live="polite"></div>
         <div class="dossier__index" id="dossier-index" role="tablist" aria-label="人物一覧"></div>
@@ -271,9 +277,9 @@
     </section>
 
     <!-- ===== Play / Media ===== -->
-    <section class="dispatch" data-depth="B5 / DISPATCH" aria-label="開発情報と掲載情報">
+    <section class="dispatch" aria-label="開発情報と掲載情報">
       <article class="dispatch__play" id="play" aria-labelledby="play-title">
-        <p class="sec-head__meta mono" data-scramble><b>04</b><span data-content="play.kicker">PLAY // DEVELOPMENT</span></p>
+        <p class="sec-head__meta mono" data-scramble><b>04</b><span data-content="play.kicker">PLAY</span></p>
         <h2 class="dispatch__statement" id="play-title" data-content="play.statement" data-split>Steamでの発売を目指して開発を進めながら、インディーゲームイベントに出展しています。</h2>
         <div class="dispatch__cols">
           <section aria-labelledby="event-history-title">
@@ -281,6 +287,7 @@
             <ul class="log" id="play-event-list">
               <li><span>2026</span><b>ゲームパビリオンjp2026</b></li>
               <li><span>2026</span><b>九州学生ゲーム大祭2026</b></li>
+              <li><span>2026</span><b>CEDEC+KYUSHU 2026</b></li>
             </ul>
           </section>
           <section aria-labelledby="links-title">
@@ -290,7 +297,7 @@
         </div>
       </article>
       <article class="dispatch__media" id="media" aria-labelledby="media-title">
-        <p class="sec-head__meta mono" data-scramble><b>05</b><span data-content="media.kicker">MEDIA // PRESS</span></p>
+        <p class="sec-head__meta mono" data-scramble><b>05</b><span data-content="media.kicker">MEDIA</span></p>
         <h2 class="visually-hidden" id="media-title" data-content="media.title">メディア掲載</h2>
         <div class="clipping" data-cursor="PRESS">
           <span class="clipping__tape" aria-hidden="true"></span>
@@ -309,9 +316,8 @@
     </section>
 
     <!-- ===== Trailer ===== -->
-    <section class="trailer" id="trailer" data-depth="B6 / TRAILER" aria-labelledby="trailer-title">
+    <section class="trailer" id="trailer" aria-labelledby="trailer-title">
       <header class="trailer__head">
-        <p class="eyebrow mono" data-scramble><span data-content="trailer.kicker">TRAILER // 求人案内動画編</span></p>
         <h2 class="trailer__title" id="trailer-title" data-content-rich="trailer.title" data-split>違法レタス農園で、<em>仲間を募集しています。</em></h2>
       </header>
       <div class="trailer__slot" id="trailer-slot">
@@ -335,19 +341,19 @@
     </section>
 
     <!-- ===== Credits ===== -->
-    <section class="credits" id="credits" data-depth="B7 / CREDITS" aria-labelledby="credits-title">
+    <section class="credits" id="credits" aria-labelledby="credits-title">
       <figure class="credits__art" aria-hidden="true"><img id="credits-image" src="site/img/ending-robot.webp" alt="" loading="lazy" width="1672" height="941"></figure>
       <div class="credits__inner">
-        <p class="sec-head__meta mono" data-scramble><b>06</b><span data-content="credits.kicker">CREDITS // STAFF</span></p>
+        <p class="sec-head__meta mono" data-scramble><b>06</b><span data-content="credits.kicker">CREDITS</span></p>
         <h2 class="credits__title" id="credits-title"><img src="site/img/logo.webp" alt="UNDER GREEN" width="1609" height="354" loading="lazy"><span class="mono">Who Owns the Seed?</span></h2>
         <dl class="credit-list" id="credit-list" data-credit-source="credits.csv"><div><dt>LOADING</dt><dd>クレジットを読み込んでいます…</dd></div></dl>
       </div>
     </section>
 
     <!-- ===== Contact ===== -->
-    <section class="contact" id="contact" data-depth="B8 / THE FARM" aria-labelledby="contact-title">
+    <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="contact__main">
-        <p class="sec-head__meta mono" data-scramble><b>07</b><span data-content="contact.kicker">CONTACT // SIGNAL</span></p>
+        <p class="sec-head__meta mono" data-scramble><b>07</b><span data-content="contact.kicker">CONTACT</span></p>
         <h2 class="visually-hidden" id="contact-title">お問い合わせ</h2>
         <a class="contact__big" id="contact-channel" href="https://x.com/UnderGreenJP" target="_blank" rel="noopener noreferrer" data-cursor="OPEN" data-x-link>
           <span class="contact__line"><span data-content="contact.headline">FOLLOW US</span></span>
@@ -375,6 +381,6 @@
   </footer>
 
   <script src="site/vendor/lenis.min.js?v=1.3.26" defer></script>
-  <script src="site/site.js?v=20261018a" defer></script>
+  <script src="site/site.js?v=20261124a" defer></script>
 </body>
 </html>

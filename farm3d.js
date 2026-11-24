@@ -1,5 +1,5 @@
 import * as THREE from "./three.module.min.js";
-import * as GodotModels from "./godot-models.js?v=20261013b";
+import * as GodotModels from "./godot-models.js?v=20261124look";
 import { buildChargeDockModel, buildRobotModel, buildCleaningBrushModel, buildCleaningBucketModel, buildPlantSprayerModel, buildMaintenanceWrenchModel, buildMarketCourierScooterModel, MODEL_BUILDERS } from "./models3d.js?v=20260821fluorescent1";
 
 const FLOOR_HEIGHT = 0.18;
@@ -2477,8 +2477,10 @@ function buildEquipment(base, item, baseGroup) {
   const builder = MODEL_BUILDERS[item.type];
   if (builder) {
     const holes = item.kind === "unit" ? item.slots.map((_, index) => localSlotPosition(item.type, index, item.slots.length)) : [];
+    // ポッドのライトは株が植わっている間（枯れた株も含む）浮き、収穫・片付けで空になると下りる。本編 grow_unit.gd に
+    // そろえた（2026-11-19 オーナー「種が植えられるとライトバーが浮き上がるようにしてください」）
     const model = godotPod
-      ? GodotModels.pod({ key: String(base.id) + ":" + String(item.id), running: item.slots.some((plant) => plant && !plant.dead) })
+      ? GodotModels.pod({ key: String(base.id) + ":" + String(item.id), running: item.slots.some(Boolean) })
       : godotRobot
         ? GodotModels.robot({ key: String(base.id) + ":" + String(item.id) })
         : item.type === "support_robot"
@@ -5773,6 +5775,7 @@ function initScene() {
   scene.add(hemisphere, key, rim);
   GodotModels.load().then((loaded) => {
     if (!loaded) return;
+    GodotModels.warmUp(renderer, camera, scene);
     snapshotSignature = "";
     forceSync = true;
   });

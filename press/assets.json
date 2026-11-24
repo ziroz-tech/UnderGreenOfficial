@@ -1,105 +1,135 @@
 {
- "generated": "2026-10-18",
+ "generated": "2026-11-24",
  "screenshots": [
   {
    "href": "files/screenshots/UNDERGREEN_screenshot_01_farm.jpg",
-   "w": 1600,
-   "h": 900,
-   "bytes": 455070,
+   "w": 2560,
+   "h": 1600,
+   "bytes": 1018450,
    "id": "farm",
-   "title": "拠点の全景",
-   "caption": "ポッドと設備を並べて組み上げた地下農場",
+   "title": "栽培区画",
+   "caption": "岩盤に埋まった部屋で、作物とサポートロボットが働く農場",
    "thumb": "thumbs/screenshot_01_farm.webp"
   },
   {
    "href": "files/screenshots/UNDERGREEN_screenshot_02_robots.jpg",
-   "w": 1600,
-   "h": 900,
-   "bytes": 439774,
+   "w": 2560,
+   "h": 1600,
+   "bytes": 1140933,
    "id": "robots",
-   "title": "サポートロボットの農作業",
-   "caption": "収穫や運搬をこなすサポートロボットたち",
+   "title": "ロボットたちの反応",
+   "caption": "エモートとつぶやきで反応するサポートロボット",
    "thumb": "thumbs/screenshot_02_robots.webp"
   },
   {
-   "href": "files/screenshots/UNDERGREEN_screenshot_03_lettuce.jpg",
+   "href": "files/screenshots/UNDERGREEN_screenshot_03_timelapse.jpg",
    "w": 1600,
    "h": 900,
-   "bytes": 538386,
-   "id": "lettuce",
-   "title": "育ったレタス",
-   "caption": "栽培ポッドで育つレタス",
-   "thumb": "thumbs/screenshot_03_lettuce.webp"
+   "bytes": 640513,
+   "id": "timelapse",
+   "title": "いっせいに育つ作物",
+   "caption": "広い部屋で作物がタイムラプスのように育つ",
+   "thumb": "thumbs/screenshot_03_timelapse.webp"
   },
   {
-   "href": "files/screenshots/UNDERGREEN_screenshot_04_tomato.jpg",
-   "w": 1600,
-   "h": 900,
-   "bytes": 589137,
-   "id": "tomato",
-   "title": "実ったトマト",
-   "caption": "収穫を待つトマト",
-   "thumb": "thumbs/screenshot_04_tomato.webp"
-  },
-  {
-   "href": "files/screenshots/UNDERGREEN_screenshot_05_event.jpg",
+   "href": "files/screenshots/UNDERGREEN_screenshot_04_iron_forest.jpg",
    "w": 2560,
    "h": 1600,
-   "bytes": 714651,
-   "id": "event",
-   "title": "下層市場との出会い",
-   "caption": "下層市場の仲買人ユンとの会話",
-   "thumb": "thumbs/screenshot_05_event.webp"
+   "bytes": 982510,
+   "id": "iron_forest",
+   "title": "下層の街「鉄の森」",
+   "caption": "鉄の木とホログラムの木が立つ下層の街の MAP",
+   "thumb": "thumbs/screenshot_04_iron_forest.webp"
   },
   {
-   "href": "files/screenshots/UNDERGREEN_screenshot_06_map.jpg",
+   "href": "files/screenshots/UNDERGREEN_screenshot_05_order.jpg",
    "w": 2560,
    "h": 1600,
-   "bytes": 855021,
-   "id": "map",
-   "title": "地下都市のMAP",
-   "caption": "下層の売り先が並ぶMAP",
-   "thumb": "thumbs/screenshot_06_map.webp"
+   "bytes": 876744,
+   "id": "order",
+   "title": "注文書",
+   "caption": "下層市場の注文書と依頼ボード",
+   "thumb": "thumbs/screenshot_05_order.webp"
   },
   {
-   "href": "files/screenshots/UNDERGREEN_screenshot_07_shop.jpg",
+   "href": "files/screenshots/UNDERGREEN_screenshot_06_mara_shop.jpg",
    "w": 2560,
    "h": 1600,
-   "bytes": 276431,
-   "id": "shop",
+   "bytes": 809019,
+   "id": "mara_shop",
    "title": "マーラの闇商店",
-   "caption": "種と設備の仕入れ",
-   "thumb": "thumbs/screenshot_07_shop.webp"
+   "caption": "種の袋が並ぶ棚",
+   "thumb": "thumbs/screenshot_06_mara_shop.webp"
   },
   {
-   "href": "files/screenshots/UNDERGREEN_screenshot_08_labor.jpg",
+   "href": "files/screenshots/UNDERGREEN_screenshot_07_resume.jpg",
    "w": 2560,
    "h": 1600,
-   "bytes": 481166,
-   "id": "labor",
-   "title": "労務管理",
-   "caption": "ノードでサポートロボットの業務フローを組む",
-   "thumb": "thumbs/screenshot_08_labor.webp"
+   "bytes": 535289,
+   "id": "resume",
+   "title": "履歴書",
+   "caption": "メールボックスに届いたロボットの履歴書",
+   "thumb": "thumbs/screenshot_07_resume.webp"
   },
   {
-   "href": "files/screenshots/UNDERGREEN_screenshot_09_security.jpg",
+   "href": "files/screenshots/UNDERGREEN_screenshot_08_interview.jpg",
    "w": 1600,
    "h": 900,
-   "bytes": 124637,
-   "id": "security",
-   "title": "管理局の偵察ドローン",
-   "caption": "監視カメラに映る、拠点へ近づくドローン",
-   "thumb": "thumbs/screenshot_09_security.webp"
+   "bytes": 359704,
+   "id": "interview",
+   "title": "個人面談",
+   "caption": "ロボットの頭の中の仕事の優先順位を組み替える",
+   "thumb": "thumbs/screenshot_08_interview.webp"
   },
   {
-   "href": "files/screenshots/UNDERGREEN_screenshot_10_city.jpg",
+   "href": "files/screenshots/UNDERGREEN_screenshot_09_shady_shop.jpg",
+   "w": 2560,
+   "h": 1600,
+   "bytes": 663770,
+   "id": "shady_shop",
+   "title": "怪しいお店",
+   "caption": "福利厚生の設備が並ぶ店内",
+   "thumb": "thumbs/screenshot_09_shady_shop.webp"
+  },
+  {
+   "href": "files/screenshots/UNDERGREEN_screenshot_10_massage.jpg",
    "w": 1600,
    "h": 900,
-   "bytes": 452094,
-   "id": "city",
-   "title": "地下都市",
-   "caption": "下層の街並み",
-   "thumb": "thumbs/screenshot_10_city.webp"
+   "bytes": 413060,
+   "id": "massage",
+   "title": "福利厚生",
+   "caption": "マッサージチェアでくつろぐロボット",
+   "thumb": "thumbs/screenshot_10_massage.webp"
+  },
+  {
+   "href": "files/screenshots/UNDERGREEN_screenshot_11_theme_room.jpg",
+   "w": 1600,
+   "h": 900,
+   "bytes": 460610,
+   "id": "theme_room",
+   "title": "テーマの部屋",
+   "caption": "和室の家具で飾った栽培区画",
+   "thumb": "thumbs/screenshot_11_theme_room.webp"
+  },
+  {
+   "href": "files/screenshots/UNDERGREEN_screenshot_12_base.jpg",
+   "w": 2560,
+   "h": 1600,
+   "bytes": 668670,
+   "id": "base",
+   "title": "広がった拠点",
+   "caption": "幹線の通路から枝分かれする部屋",
+   "thumb": "thumbs/screenshot_12_base.webp"
+  },
+  {
+   "href": "files/screenshots/UNDERGREEN_screenshot_13_story.jpg",
+   "w": 2560,
+   "h": 1600,
+   "bytes": 318093,
+   "id": "story",
+   "title": "全面の会話",
+   "caption": "夜のトンネルを走りながら話すサポートロボットと主人公",
+   "thumb": "thumbs/screenshot_13_story.webp"
   }
  ],
  "brand": [
@@ -193,8 +223,8 @@
   {
    "href": "files/characters/UNDERGREEN_character_06_yun.png",
    "w": 1238,
-   "h": 1668,
-   "bytes": 1635744,
+   "h": 1664,
+   "bytes": 1618335,
    "id": "yun",
    "variant": "",
    "thumb": "thumbs/character_06_yun.webp"
@@ -210,9 +240,9 @@
   },
   {
    "href": "files/characters/UNDERGREEN_character_08_sera.png",
-   "w": 1564,
-   "h": 1723,
-   "bytes": 1954781,
+   "w": 1283,
+   "h": 1657,
+   "bytes": 1680880,
    "id": "sera",
    "variant": "",
    "thumb": "thumbs/character_08_sera.webp"
@@ -236,90 +266,132 @@
    "thumb": "thumbs/character_10_kido.webp"
   }
  ],
- "trailer": {
-  "id": "trailer",
-  "title": "PV「求人案内動画編」",
-  "href": "../site/media/trailer-kyujin.mp4",
-  "poster": "../site/media/trailer-kyujin.jpg",
-  "w": 1920,
-  "h": 1080,
-  "bytes": 10377305,
-  "duration": "0:30"
- },
+ "trailers": [
+  {
+   "id": "pv",
+   "title": "ゲームプレイPV",
+   "href": "../site/media/pv-gameplay.mp4",
+   "poster": "../site/media/pv-gameplay.jpg",
+   "w": 1920,
+   "h": 1080,
+   "bytes": 30214718,
+   "duration": "2:26"
+  },
+  {
+   "id": "kyujin",
+   "title": "PV「求人案内動画編」（アニメ）",
+   "href": "../site/media/trailer-kyujin.mp4",
+   "poster": "../site/media/trailer-kyujin.jpg",
+   "w": 1920,
+   "h": 1080,
+   "bytes": 10377305,
+   "duration": "0:30"
+  }
+ ],
  "clips": [
   {
-   "id": "grow",
-   "title": "作物の成長",
-   "href": "../site/media/grow.mp4",
-   "poster": "../site/media/grow.jpg",
+   "id": "grow-timelapse",
+   "title": "作物の成長（タイムラプス）",
+   "href": "../site/media/grow-timelapse.mp4",
+   "poster": "../site/media/grow-timelapse.jpg",
    "w": 1280,
    "h": 720,
-   "bytes": 2203582,
-   "duration": "0:07"
-  },
-  {
-   "id": "care",
-   "title": "ポッドの掃除",
-   "href": "../site/media/care.mp4",
-   "poster": "../site/media/care.jpg",
-   "w": 1280,
-   "h": 720,
-   "bytes": 861771,
-   "duration": "0:05"
-  },
-  {
-   "id": "ripe",
-   "title": "実ったトマト",
-   "href": "../site/media/ripe.mp4",
-   "poster": "../site/media/ripe.jpg",
-   "w": 1280,
-   "h": 720,
-   "bytes": 2499780,
-   "duration": "0:12"
-  },
-  {
-   "id": "build",
-   "title": "設備の配置",
-   "href": "../site/media/build.mp4",
-   "poster": "../site/media/build.jpg",
-   "w": 1280,
-   "h": 720,
-   "bytes": 1187190,
+   "bytes": 1113327,
    "duration": "0:08"
   },
   {
-   "id": "robots",
-   "title": "サポートロボットの労働",
-   "href": "../site/media/robots.mp4",
-   "poster": "../site/media/robots.jpg",
+   "id": "grow-room",
+   "title": "広い部屋でいっせいに育つ",
+   "href": "../site/media/grow-room.mp4",
+   "poster": "../site/media/grow-room.jpg",
    "w": 1280,
    "h": 720,
-   "bytes": 1903138,
-   "duration": "0:11"
+   "bytes": 2972301,
+   "duration": "0:09"
   },
   {
-   "id": "security",
-   "title": "監視カメラと電源の遮断",
-   "href": "../site/media/security.mp4",
-   "poster": "../site/media/security.jpg",
-   "w": 1280,
-   "h": 720,
-   "bytes": 650698,
-   "duration": "0:11"
+   "id": "iron-forest-name",
+   "title": "下層の街「鉄の森」に着く",
+   "href": "../site/media/iron-forest-name.mp4",
+   "poster": "../site/media/iron-forest-name.jpg",
+   "w": 1600,
+   "h": 636,
+   "bytes": 358601,
+   "duration": "0:07"
   },
   {
-   "id": "city",
-   "title": "地下都市",
-   "href": "../site/media/city.mp4",
-   "poster": "../site/media/city.jpg",
+   "id": "deliver-order",
+   "title": "注文書に納品する",
+   "href": "../site/media/deliver-order.mp4",
+   "poster": "../site/media/deliver-order.jpg",
    "w": 1280,
    "h": 720,
-   "bytes": 934093,
+   "bytes": 499037,
+   "duration": "0:06"
+  },
+  {
+   "id": "robot-place",
+   "title": "採用したロボットを配置する",
+   "href": "../site/media/robot-place.mp4",
+   "poster": "../site/media/robot-place.jpg",
+   "w": 1280,
+   "h": 720,
+   "bytes": 423373,
+   "duration": "0:09"
+  },
+  {
+   "id": "robot-react",
+   "title": "ロボットたちの反応",
+   "href": "../site/media/robot-react.mp4",
+   "poster": "../site/media/robot-react.jpg",
+   "w": 1280,
+   "h": 720,
+   "bytes": 552035,
+   "duration": "0:12"
+  },
+  {
+   "id": "interview",
+   "title": "個人面談",
+   "href": "../site/media/interview.mp4",
+   "poster": "../site/media/interview.jpg",
+   "w": 1280,
+   "h": 720,
+   "bytes": 1052627,
+   "duration": "0:09"
+  },
+  {
+   "id": "welfare-massage",
+   "title": "福利厚生（マッサージチェア）",
+   "href": "../site/media/welfare-massage.mp4",
+   "poster": "../site/media/welfare-massage.jpg",
+   "w": 1280,
+   "h": 720,
+   "bytes": 577027,
    "duration": "0:05"
+  },
+  {
+   "id": "welfare-vacation",
+   "title": "休暇のロボットたち",
+   "href": "../site/media/welfare-vacation.mp4",
+   "poster": "../site/media/welfare-vacation.jpg",
+   "w": 1280,
+   "h": 720,
+   "bytes": 550645,
+   "duration": "0:05"
+  },
+  {
+   "id": "rooms-theme",
+   "title": "テーマの部屋（和室・温泉・映画館）",
+   "href": "../site/media/rooms-theme.mp4",
+   "poster": "../site/media/rooms-theme.jpg",
+   "w": 1280,
+   "h": 720,
+   "bytes": 1774831,
+   "duration": "0:13"
   }
  ],
  "zip": {
   "href": "files/UNDER_GREEN_PressKit.zip",
-  "bytes": 18250688
+  "bytes": 21921416
  }
 }

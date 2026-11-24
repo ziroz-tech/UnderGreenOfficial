@@ -186,9 +186,10 @@
     return video;
   }
 
+  // 予告編：ゲーム画面の PV（pv）と、アニメの求人編（kyujin）。注意書きはそれぞれの行から
   function buildTrailer(trailer) {
-    if (!trailer) return;
-    const target = $("#trailer");
+    const target = el("div", "trailer");
+    $("#trailers").append(target);
     const frame = el("button", "trailer__frame");
     frame.type = "button";
     frame.setAttribute("aria-label", `${trailer.title} を再生`);
@@ -205,7 +206,7 @@
     }, { once: true });
     const info = el("div", "trailer__info");
     info.append(el("h3", "", trailer.title), el("p", "mono", meta(trailer, trailer.duration)));
-    const note = text("trailer.note");
+    const note = text(trailer.id === "pv" ? "pv.note" : "trailer.note");
     if (note) info.append(el("p", "trailer__note", note));
     info.append(saveLink(trailer, "MP4を保存"));
     target.append(frame, info);
@@ -528,7 +529,7 @@
     buildNav();
     buildFacts();
     buildFeatures();
-    buildTrailer(assets.trailer);
+    (assets.trailers || []).forEach(buildTrailer);
     buildClips(assets.clips || []);
     buildImages(assets);
     buildDeveloper(credits);

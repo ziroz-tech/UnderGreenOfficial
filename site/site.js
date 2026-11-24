@@ -268,10 +268,9 @@
     Features.list = features;
     features.forEach((entry, index) => {
       const captions = splitList(entry.note).filter((caption) => !/PLACEHOLDER/i.test(caption));
-      const camera = (entry.meta || entry.subtext || `FEATURE ${pad(index + 1)}`).toUpperCase();
       const node = el("div", "screen__layer");
       layersRoot.appendChild(node);
-      featureLayers.push({ node, items: buildMediaItems(node, entry), captions, camera, index: 0 });
+      featureLayers.push({ node, items: buildMediaItems(node, entry), captions, index: 0 });
 
       const tab = el("button", "feats__tab");
       tab.type = "button";
@@ -310,16 +309,17 @@
         return paragraph;
       }));
     }
-    const facts = typed("world", "fact");
-    const factList = $("#world-facts");
-    factList.replaceChildren(...facts.map((entry, index) => {
-      const item = el("li");
-      item.dataset.rv = "";
-      item.style.setProperty("--d", `${index * 0.1}s`);
-      item.append(el("b", "", entry.text), el("span", "", entry.subtext || entry.body || ""));
-      return item;
-    }));
-    factList.hidden = !facts.length;
+    const forest = row("world.forest");
+    if (forest?.src) {
+      const source = resolveSource(forest.src);
+      const forestVideo = $("#world-forest-video");
+      forestVideo.dataset.src = source;
+      forestVideo.dataset.poster = posterFor(source);
+      if (forest.alt) forestVideo.setAttribute("aria-label", forest.alt);
+      $("#world-forest-name").textContent = forest.text || "";
+      $("#world-forest-body").textContent = forest.body || "";
+      $("#world-forest").hidden = false;
+    }
     const background = row("world.background");
     const video = $("#world-bg");
     if (background?.src) {
@@ -412,7 +412,6 @@
     const info = $("#dossier-info");
     const quote = el("blockquote", "dossier__quote", profile.note || "");
     info.replaceChildren(
-      el("p", "dossier__signal mono", pad(position + 1)),
       el("h3", `dossier__name${Array.from(profile.text || "").length > 5 ? " is-long" : ""}`, profile.text),
       el("p", "dossier__role", profile.subtext || ""),
       el("p", "dossier__summary", profile.body || ""),
@@ -420,7 +419,6 @@
     );
     quote.hidden = !profile.note;
     $("#dossier-bigname").textContent = profile.key.replace(/_/g, " ");
-    $("#dossier-file").textContent = `FILE ${pad(position + 1)} / ${pad(characters.list.length)}`;
     $("#dossier-stage").style.setProperty("--tone", characterTones[profile.key] || "138 255 182");
   }
 
@@ -499,16 +497,16 @@
     }));
   }
 
-  function renderTrailer() {
-    const entry = row("trailer.video");
-    const section = $("#trailer");
+  function renderTrailer(prefix = "trailer") {
+    const entry = row(`${prefix}.video`);
+    const section = $(prefix === "pv" ? "#pv" : "#trailer");
     if (!entry || !entry.src) {
       section.hidden = true;
-      $$('a[href="#trailer"]').forEach((link) => { link.hidden = true; });
+      $$(`a[href="#${section.id}"]`).forEach((link) => { link.hidden = true; });
       return;
     }
     const [videoSource, posterSource] = splitList(entry.src).map(resolveSource);
-    const video = $("#trailer-video");
+    const video = $(`#${prefix}-video`);
     const source = $("source", video);
     if (source.getAttribute("src") !== videoSource) {
       source.src = videoSource;
@@ -569,6 +567,7 @@
     renderPlayLinks();
     renderGuide();
     renderTrailer();
+    renderTrailer("pv");
     return true;
   }
 
@@ -790,7 +789,7 @@
   /* ---------------------------------------------------------------
      Live demo (hero) + play mode
      --------------------------------------------------------------- */
-  const DEFAULT_DEMO = "official-demo.html?officialdemo=1&build=20261013godot2";
+  const DEFAULT_DEMO = "official-demo.html?officialdemo=1&build=20261124look";
   const EMBED_STYLE = `
     html.ug-attract .facility-clean-tools,
     html.ug-attract .facility-grid-toolbar,
@@ -1004,7 +1003,6 @@
     Loader.done = true;
     $("#loader-num").textContent = "100";
     $("#loader-bar").style.width = "100%";
-    $("#loader-status").textContent = manual ? text("intro.loadingManual", "MANUAL ACCESS") : text("intro.loadingGranted", "ACCESS GRANTED");
     session.set("ug-visited", "1");
     setTimeout(() => {
       $("#loader").classList.add("is-done");
@@ -1034,7 +1032,6 @@
     const seed = $("#loader-seed");
     seed.style.transform = `scale(${0.35 + Loader.shown * 0.65}) rotate(${(1 - Loader.shown) * -12}deg)`;
     seed.style.opacity = String(0.15 + Loader.shown * 0.85);
-    if (Loader.shown > 0.72) $("#loader-status").textContent = text("intro.loadingVerify", "VERIFYING RESTORED DATA...");
     if (Loader.shown >= 1) finishLoader();
   }
 
@@ -1045,7 +1042,6 @@
 
   function measure() {
     layout.viewport = window.innerHeight;
-    layout.sections = $$("[data-depth]").map((node) => ({ node, label: node.dataset.depth, id: node.id }));
   }
 
   const Prologue = { characters: [], total: 0, revealed: -1, decoding: [], lastGlyph: 0 };
@@ -1096,7 +1092,6 @@
       if (decoding) Prologue.decoding.push(entry);
       else entry.span.textContent = entry.character;
     }
-    $("#prologue-pct").textContent = `RESTORED ${pad(Math.round((target / Prologue.total) * 100), 3)}%`;
     section.classList.toggle("is-complete", target >= Prologue.total);
   }
 
@@ -1128,7 +1123,7 @@
     }
   }
 
-  const Header = { lastY: 0, current: "" };
+  const Header = { lastY: 0 };
   function updateChrome(y) {
     const header = $("#hdr");
     doc.classList.toggle("at-top", y < 10);
@@ -1144,15 +1139,7 @@
     $("#depth-value").textContent = pad(Math.round(progress * 1284), 4);
     $("#depth-fill").style.transform = `scaleY(${progress})`;
 
-    let current = layout.sections[0];
     const probe = layout.viewport * 0.45;
-    layout.sections.forEach((section) => {
-      if (section.node.getBoundingClientRect().top <= probe) current = section;
-    });
-    if (current && current.label !== Header.current) {
-      Header.current = current.label;
-      $("#depth-label").textContent = current.label;
-    }
     const inView = new Map();
     $$("#hdr-nav a, #menu-nav a").forEach((link) => {
       const id = link.dataset.nav;
@@ -1243,7 +1230,7 @@
       list.appendChild(mark);
       return mark;
     });
-    if (thumbs) root.append(el("span", "album__label mono", `ALBUM · ${count}`), previous, list, next, counter);
+    if (thumbs) root.append(previous, list, next, counter);
     else root.append(previous, next, counter, list);
     layer.ui = {
       select(index) {
@@ -1291,7 +1278,6 @@
     number.setAttribute("aria-hidden", "true");
     $("#feat-detail").replaceChildren(
       number,
-      el("p", "feats__label mono", entry.subtext || `FEATURE ${pad(index + 1)}`),
       el("h3", "feats__title", entry.text),
       el("p", "feats__body", entry.body || "")
     );
@@ -1311,8 +1297,6 @@
     const layer = featureLayers[index];
     layer.node.classList.add("is-active");
     layer.caption = $("#feat-caption");
-    $("#feat-cam").textContent = `CAM // ${layer.camera}`;
-    $("#feat-count").textContent = `FEATURE ${pad(index + 1)} / ${pad(featureLayers.length)}`;
     buildAlbum(layer, $("#feat-album"), { thumbs: true });
     const screen = $("#feat-screen");
     screen.classList.toggle("is-album", layer.items.length > 1);
@@ -1377,22 +1361,24 @@
   }
 
   function observeAmbientVideos() {
-    const video = $("#world-bg");
-    if (!video || !("IntersectionObserver" in window)) return;
-    new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting && video.dataset.poster) {
-          video.poster = video.dataset.poster;
-          delete video.dataset.poster;
-        }
-        if (entry.isIntersecting && !reduced()) {
-          loadVideo(video);
-          video.play().catch(() => {});
-        } else {
-          video.pause();
-        }
-      });
-    }, { rootMargin: "40% 0px" }).observe(video.parentElement);
+    if (!("IntersectionObserver" in window)) return;
+    // STORY の背景と「鉄の森」の映像：見えている間だけ読み込んで流す
+    $$("#world-bg, #world-forest-video").forEach((video) => {
+      new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && video.dataset.poster) {
+            video.poster = video.dataset.poster;
+            delete video.dataset.poster;
+          }
+          if (entry.isIntersecting && !reduced()) {
+            loadVideo(video);
+            video.play().catch(() => {});
+          } else {
+            video.pause();
+          }
+        });
+      }, { rootMargin: "40% 0px" }).observe(video.parentElement);
+    });
   }
 
   /* ---------------------------------------------------------------
@@ -1534,10 +1520,10 @@
   /* ---------------------------------------------------------------
      Trailer
      --------------------------------------------------------------- */
-  function initTrailer() {
-    const slot = $("#trailer-slot");
-    const player = $("#trailer-player");
-    const video = $("#trailer-video");
+  function initTrailer(prefix = "trailer") {
+    const slot = $(`#${prefix}-slot`);
+    const player = $(`#${prefix}-player`);
+    const video = $(`#${prefix}-video`);
     const backdrop = $("#theater-backdrop");
     let theater = false;
     let returnFocus = null;
@@ -1594,14 +1580,14 @@
       const attempt = video.play();
       if (attempt?.catch) attempt.catch(() => {});
     };
-    $("#trailer-play").addEventListener("click", (event) => {
+    $(`#${prefix}-play`).addEventListener("click", (event) => {
       event.stopPropagation();
       start();
     });
     player.addEventListener("click", (event) => {
       if (!player.classList.contains("is-playing") && event.target === video) start();
     });
-    $("#trailer-close").addEventListener("click", (event) => {
+    $(`#${prefix}-close`).addEventListener("click", (event) => {
       event.stopPropagation();
       closeTheater();
     });
@@ -1913,6 +1899,7 @@
     observeAmbientVideos();
     observeHero();
     initTrailer();
+    initTrailer("pv");
     initRobot();
     loadCredits();
     measure();

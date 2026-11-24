@@ -202,7 +202,7 @@ a:hover .roll > span + span { transform: translateY(0); }
 .copybox p { color: var(--text); }
 .copybox__long { display: grid; gap: 10px; }
 .copybox .btn { justify-self: start; }
-.features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.features { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
 .features li { display: grid; align-content: start; gap: 8px; padding: 24px; background: var(--bg); }
 .features__no { font-size: 11px; color: var(--signal); }
 .features h4 { font-size: 16px; line-height: 1.5; }
@@ -242,6 +242,7 @@ button.card__media:hover img { transform: scale(1.03); }
 button:hover > .play { background: var(--signal); color: var(--bg); }
 
 /* trailer */
+.trailers { display: grid; gap: 40px; }
 .trailer { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 32px; align-items: end; }
 .trailer__frame { position: relative; display: block; width: 100%; padding: 0; aspect-ratio: 16 / 9; overflow: hidden; background: #000; border: 1px solid var(--line); cursor: pointer; }
 .trailer__frame img, .trailer__frame video { width: 100%; height: 100%; object-fit: cover; }
@@ -359,7 +360,7 @@ button:hover > .play { background: var(--signal); color: var(--bg); }
   .contact { position: static; padding: 0; border: 0; gap: 4pt; }
   .copybox { padding: 6pt 8pt; gap: 4pt; border: 1px solid #ccc; break-inside: avoid; }
   .copybox__long { gap: 4pt; }
-  .features { grid-template-columns: repeat(3, 1fr); }
+  .features { grid-template-columns: repeat(2, 1fr); }
   .features li { padding: 5pt 6pt; gap: 2pt; break-inside: avoid; }
   .features h4 { font-size: 9pt; }
   .features p { font-size: 7.5pt; }
