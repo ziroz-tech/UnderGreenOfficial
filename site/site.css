@@ -1040,17 +1040,6 @@ a.playlink .playlink__cta { border: 1px solid var(--signal); background: var(--s
 .robot__stage { position: absolute; inset: 78px 0 0; }
 .robot__stage canvas { width: 100% !important; height: 100% !important; opacity: 0; transition: opacity 1.2s; }
 .robot__stage.is-ready canvas { opacity: 1; }
-.robot__stage::before {
-  content: "";
-  position: absolute;
-  left: 50%; bottom: 8%;
-  width: 46%; aspect-ratio: 473 / 531;
-  background: url("img/people/robot.webp") center / contain no-repeat;
-  transform: translateX(-50%);
-  opacity: .9;
-  transition: opacity .8s;
-}
-.robot__stage.is-ready::before { opacity: 0; }
 .robot__bubble {
   position: absolute;
   top: 0;

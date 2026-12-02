@@ -1407,7 +1407,7 @@
           stage.classList.add("is-ready");
           robot.setVisible(visible);
         })
-        .catch(() => { /* the static illustration stays */ });
+        .catch(() => { /* 3D が読めなかったときは何も出さない（2026-12-02 オーナー「AI生成のロボットが表示されるのをやめて」） */ });
       return preparing;
     };
     // start as soon as the visitor leaves the live farm; coming near this section starts it at the latest
